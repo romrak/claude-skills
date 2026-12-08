@@ -14,9 +14,13 @@ missing:
 - Neither works: skip it and name it in the hand-off.
 
 **Consult** (frontend skills at stage `grilling` or `implement`) means: run
-the skill in this session as above, fold any questions it wants to ask into
-the current grilling round (never a separate stop), and apply its guidance
-to the task at hand.
+the skill in this session as above and apply its guidance to the task at
+hand. Questions it wants to ask:
+- `grilling` stage: fold them into the current grilling round (never a
+  separate stop).
+- `implement` stage, before RED: answer them from the spec and the code;
+  what only the user can decide goes into one combined question for the
+  task, not one stop per skill.
 
 ## Review subagent prompt
 

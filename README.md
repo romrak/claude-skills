@@ -6,21 +6,23 @@ Skills for [Claude Code](https://claude.com/claude-code).
 
 Takes one Jira ticket to one reviewed pull request:
 
-1. **Intake**: checks the assignee, status and existing work.
-2. **Sizing gate**: proposes sub-tasks if the ticket is too big.
-3. **Start work**: assigns the ticket to you, moves it to In Progress and
-   creates a git worktree.
-4. **Grilling**: settles what the code can answer itself and asks you the
-   rest, with an observability round when the change touches a runtime
-   entry point.
-5. **Plan**, then **TDD implementation**, one commit per task.
-6. **Local verification**: the exact CI chain, plus proof that the agreed
-   metrics, logs and audit events appear.
-7. **Local review loop** before any push: `code-review` for bugs and a
-   structure reviewer, each in a subagent, plus the CodeRabbit CLI if you use
-   it.
-8. **Pull request** from the repo's template, ready for review, with a
-   rollout and verification plan; then `/steward` watches it until merge.
+- **Phase 0, intake**: checks the assignee, status and existing work.
+- **Phase 1, sizing gate**: proposes sub-tasks if the ticket is too big;
+  then assigns the ticket to you, moves it to In Progress and creates a git
+  worktree.
+- **Phase 2, grilling**: settles what the code can answer itself and asks
+  you the rest, with an observability round when the change touches a
+  runtime entry point.
+- **Phase 3, plan** and **Phase 4, TDD implementation**, one commit per task.
+- **Phase 5, local verification**: the exact CI chain, plus proof that the
+  agreed metrics, logs and audit events appear.
+- **Phase 6, local review loop** before any push: `code-review` for bugs and
+  a structure reviewer, each in a subagent, plus the CodeRabbit CLI if you
+  use it.
+- **Phase 7, pull request** from the repo's template, ready for review, with
+  a rollout and verification plan.
+- **Phase 8, hand-off**: moves the ticket to review (with your yes); then
+  `/steward` watches the PR until merge.
 
 Along the way it checks every new dependency against its registry, keeps
 refactors and behavior changes in separate commits, updates docs when usage

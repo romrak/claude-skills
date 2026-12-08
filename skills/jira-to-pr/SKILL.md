@@ -80,7 +80,7 @@ follow it instead of starting at Phase 0.
   jira: live | pasted      # pasted = Jira was unreachable
   claim: done | pending | manual
   claimed_from: <assignee>, <status>   # before Start work, for undo
-  size_override: none | one-pr         # user chose one PR despite "too big"
+  size_override: none | one-pr (<accepted signals>)   # user kept one PR
   last_task: <n> | none
   last_sha: <sha> | none
   pr: <url> | none
@@ -145,9 +145,10 @@ Outcome, told to the user in one line with the signals that fired:
   frontend, QA separate; producer first, with the contract (field names,
   types, errors) pinned in its text so consumers can start from it. Show the
   text; create only on "create it". The user picks one; restart Phase 0 on
-  it. User declines to split: ask "proceed as one PR, or stop?". Proceed:
-  set `size_override: one-pr` and continue as **Fits** (or Underspecified
-  if (AC) also fired).
+  it. Show the split and the choice in one message: "create these / proceed
+  as one PR / stop". One PR: set `size_override: one-pr (<the signals that
+  fired>)` and continue as **Fits** (or Underspecified if (AC) also
+  fired).
 - **Underspecified**: the (AC) signal is the only one that fired. Go to
   Phase 2 from the checkout, without "Start work"; it runs after the re-score
   passes, so a ticket grilling turns into a split is never claimed.
@@ -164,12 +165,13 @@ Outcome, told to the user in one line with the signals that fired:
 2. `git -C <checkout> fetch origin && git -C <checkout> worktree add -b
    <config: branch> <config: worktree_dir> origin/<default>`. All later
    phases run there.
-3. Write `state.md` (`phase: 1`, `claim`, `worktree`, `branch`).
+3. Write `state.md` (`phase: 1`, `claim`, `worktree`, `branch`,
+   `size_override`).
 
 ### Re-score after Phase 2
 
 Score the spec once more; scoring only, no second "Start work" if it already
-ran. With `size_override: one-pr`, signals the user already accepted do not
+ran. Signals listed in `size_override` were already accepted and do not
 count again; only new ones do. Underspecified that now fits: run "Start
 work". Too big: stop with the split proposal, never loop. If "Start work"
 already ran, offer (gated) to remove the worktree and branch and to restore
@@ -179,6 +181,8 @@ already ran, offer (gated) to remove the worktree and branch and to restore
 
 Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
 
+- Grilling's closing "shared understanding?" confirmation is the spec gate
+  below; do not ask it separately.
 - Settle code-answerable facts yourself (inline or the fact-finding agent
   grilling uses); record them in the spec as "decided from code: …".
 - Put every remaining decision to the user as grilling's numbered Q with a
@@ -192,9 +196,9 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   releases this code, an acceptance criterion names the docs to update
   (README, API reference, changelog); removed code takes its docs with it.
 - **Frontend**: the change touches UI (`<config: frontend.paths>`, or judge
-  from the files): consult the `grilling`-stage skills in
-  `<config: frontend.skills>` (how: `references/review-subagents.md`). Their
-  questions join the current round. None configured: skip.
+  from the files) and `<config: frontend.skills>` has `grilling`-stage
+  skills: read `references/running-configured-skills.md` first, then consult
+  them. Their questions join the current round. None configured: skip.
 - **Observability: decide whether it needs a round, and say so.**
   - The change adds or changes a runtime entry point (endpoint, consumer,
     scheduled job, LLM call, outbound client): run the round in
@@ -218,8 +222,9 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
 Gate: write `$NOTES/spec.md`: acceptance criteria as checkable statements
 (including `OBS-n` and docs), decisions with their why, rollout (how it
 ships, health signal, rollback), open questions, glossary changes,
-out-of-scope list. Run the re-score. Show the spec and, in the same gate,
-offer to post the decisions as a Jira comment. Get "go" on the spec.
+out-of-scope list. Run the re-score. One gate, answered per item: (1) the
+spec, (2) the decisions as a Jira comment, with its exact text (not when
+`jira: pasted`). A bare "go" approves the spec only.
 `state.md`: `phase: 2`.
 
 ## Phase 3: plan
@@ -232,8 +237,10 @@ Call `superpowers:writing-plans` with these overrides:
   otherwise follow the header.
 - Every task is labeled **refactor** (behavior unchanged) or **behavior**,
   never both: a pure refactor reviews fast and reverts safely; mixed with a
-  behavior change it does neither. Order: for a bug, task 1 is the failing
-  reproduction test; then needed refactors; then behavior tasks.
+  behavior change it does neither. Order: needed refactors first, then
+  behavior tasks. For a bug, the first behavior task's RED is the failing
+  reproduction test and its GREEN is the fix; a red test is never committed
+  on its own, so every commit stays green.
 - Every behavior task includes: test, files, and a prove-red step for each
   new test that guards behavior.
 - Docs criteria from the spec become tasks (or part of the behavior task
@@ -244,9 +251,11 @@ Call `superpowers:writing-plans` with these overrides:
 - A **Dependencies** section: each new direct dependency with its registry
   evidence (exists, intended package, maintained).
 - An **estimated size** in changed lines (tests, generated files and
-  deletions excluded). Over `<config: diff_warn_lines>` without
-  `size_override: one-pr`: propose a split along task boundaries (back to
-  the Phase 1 split) before any code is written, and let the user choose.
+  deletions excluded). Over `<config: diff_warn_lines>`, unless the size
+  signal is already listed in `size_override`: propose a split along task
+  boundaries before any code is written, and let the user choose. Split
+  chosen: offer (gated) to remove the worktree and branch and to restore
+  `claimed_from`, as in the re-score, then go to the Phase 1 split.
 
 Show the plan; one "go" covers the plan and its listed dependencies.
 `state.md`: `phase: 3`.
@@ -275,9 +284,9 @@ output). Say which each task got.
 A dependency not listed in the plan turns out to be needed: stop and get a
 yes for it (with its registry evidence) before adding it; add it to the plan.
 
-Frontend tasks: consult the `implement`-stage skills in
-`<config: frontend.skills>` (how: `references/review-subagents.md`). None
-configured: skip.
+Frontend tasks with `implement`-stage skills in `<config: frontend.skills>`:
+read `references/running-configured-skills.md` first, then consult them
+before RED. None configured: skip.
 
 Bug with no failing test after 2 honest attempts (needs a database, other
 services, production data): stop and ask. Log or trace evidence plus a
@@ -287,8 +296,9 @@ narrower unit test is an acceptable substitute only with the user's yes.
 
 ## Phase 5: local verification
 
-1. Run the **exact** CI chain of the touched component:
-   `<config: repos.<owner>/<name>.ci>`. Not configured: read the CI workflow
+1. Run the **exact** CI chain of each touched component:
+   `<config: repos.<owner>/<name>.ci>` (a string, or a map of component to
+   command). Not configured: read the CI workflow
    or Makefile and run the full chain it runs, not a subset.
 2. `<config: repos.<owner>/<name>.mutation>` set: run it with
    `<changed files>` filled in. A surviving mutant in new code is a missing
@@ -311,8 +321,10 @@ Your own checks first, each round. Any failure is blocking:
 - Docs criteria are met in the diff.
 
 Then the reviewers, in parallel, each in its own general-purpose subagent
-(prompt and run mode: `references/review-subagents.md`):
-1. **Bugs: `code-review`** (built-in skill, effort `medium`).
+(read `references/running-configured-skills.md` first: run mode and prompt):
+1. **Bugs: `code-review`** (built-in skill), called with args
+   `medium origin/<default>...HEAD` so it reviews the branch, not the empty
+   working-tree diff.
 2. **Structure: `<config: reviewer.skill>`**.
 3. **Frontend**, if the diff touches UI: the `review`-stage skills in
    `<config: frontend.skills>`. None configured: skip.
@@ -358,16 +370,19 @@ that say the spec is wrong: stop, show them, back to Phase 2.
    the template, include a **Rollout & verification** part from the spec: how
    it ships, what proves it healthy in production (the `OBS-n` signals), how
    to roll back.
-4. One gate: the PR body, then "push the branch" and "open the PR (ready for
-   review, not draft)", answered per item. Ready, because the local review
+4. One gate, answered per item: the PR title (following the repo's PR and
+   commit conventions) and body, then the exact `git push -u origin
+   <branch>` and `gh pr create --title … --body-file …` commands (ready for
+   review, not draft). Ready, because the local review
    loop already did what a draft round would. `state.md`: `phase: 7`, `pr`.
 
 ## Phase 8: hand-off
 
 1. Show: PR link, acceptance criteria table with evidence, real vs estimated
    size, skipped tools, `claim: manual` if Jira was pasted, follow-ups list.
-2. One gate, answered per item: move the ticket to review (give the target
-   status) and post a Jira comment linking the PR (give its text).
+2. One gate, answered per item: move the ticket to `<config: jira.review>`
+   and post a Jira comment linking the PR (give its text). `jira: pasted`:
+   skip the gate and list both as manual steps.
 3. `state.md`: `phase: done`.
 4. Once the PR is open and the gate is answered, end the run with
    `/steward`, which watches CI, conflicts and review comments until merge.

@@ -29,6 +29,7 @@ branch: <user>/<key>-<slug>
 jira:
   start: [New, To Do, Open]          # moved to in_progress by "Start work"
   in_progress: In Progress
+  review: In Review                  # offered (gated) after the PR opens
   stop: [In Review, Done, Closed]    # the skill stops
 
 # Structure reviewer, run in Phase 6 next to the built-in `code-review`
@@ -90,6 +91,8 @@ repos:
     mutation: ""                         # optional, e.g. "mutmut run --paths-to-mutate <changed files>"
   example-org/web-app:
     path: ~/code/web-app
-    ci: npm run validate
+    ci:                                  # per component, when they differ
+      api: make test
+      ui: npm run validate
     commit: "Subject ≤50 chars; no trailers"
 ```

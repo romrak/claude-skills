@@ -30,4 +30,7 @@ would have caught it; if not, propose an `OBS-n` that would.
 Exercise each entry point once on success and once on failure, then show
 each `OBS-n` signal really appears: the metric in the service's metrics
 endpoint, the log line with trace id, the audit event, the trace. Stack not
-runnable locally: the `OBS-n` test from Phase 3 is the evidence; say so.
+runnable locally: the `OBS-n` test from Phase 4 is the evidence; say so.
+No test seam either: mark the criterion "unverified locally" in the hand-off
+table and in the PR's Rollout & verification part, so the post-merge check
+looks at it first.
