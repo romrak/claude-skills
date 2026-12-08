@@ -3,40 +3,74 @@
 Copy this file to `config.md` in the same folder and fill it in. `config.md`
 is git-ignored, so your organization's names stay local.
 
+## Placeholders
+
+| Placeholder | Meaning |
+|---|---|
+| `<KEY>` | Ticket key as in Jira, e.g. `ABC-123` |
+| `<key>` | The same, lowercase: `abc-123` |
+| `<user>` | Your GitHub login (`gh api user -q .login`) |
+| `<slug>` | Kebab-case summary of the ticket, at most 5 words |
+| `<repo>` | Repository name without the owner, e.g. `backend` |
+
+## Settings
+
 ```yaml
 # Spec, plan and state per ticket. Outside any repo, outside ~/.claude.
 notes_dir: ~/.jira-to-pr
 
 # Where the ticket's worktree goes, and the branch name.
-# Placeholders: <repo>, <key> (lowercase ticket key), <slug>, <user>.
 worktree_dir: ~/code/<repo>-worktrees/<key>
 branch: <user>/<key>-<slug>
 
-# Jira status names in your workflow.
+# Jira status names in your workflow. A status in none of the lists:
+# the skill asks.
 jira:
   start: [New, To Do, Open]          # moved to in_progress by "Start work"
   in_progress: In Progress
-  stop: [In Review, Done, Closed]    # and anything later: the skill stops
+  stop: [In Review, Done, Closed]    # the skill stops
 
-# Local reviewer run in Phase 6 (in a subagent, before any push).
+# Structure reviewer, run in Phase 6 next to the built-in `code-review`
+# (which looks for bugs). Install: see the README.
 reviewer:
   skill: thermo-nuclear-code-quality-review
-  # Needed when the skill is user-invoke-only (disable-model-invocation):
-  # the subagent reads this file and follows it.
+  # For a user-invoke-only skill (disable-model-invocation: true): its
+  # SKILL.md, which the review subagent reads and follows. Leave empty for a
+  # skill the model can call by name.
   path: ~/.claude/skills/thermo-nuclear-code-quality-review/SKILL.md
-  # Extra lines for the reviewer prompt, e.g. how to review a local branch
-  # with a skill that expects a PR. Leave empty if not needed.
+  # Extra lines for the reviewer prompt. Usually empty.
   prompt_extra: ""
 
-# Run the CodeRabbit CLI as a second reviewer in Phase 6.
-coderabbit: on
+# Run the CodeRabbit CLI as a third reviewer in Phase 6.
+coderabbit: off
 
-# Per-repository settings. Key = <owner>/<name>.
+# Signals the observability round looks for, and when an audit event is
+# always required. Adjust to your stack.
+observability:
+  signals: [metrics, logs with trace id, spans around outbound calls, audit events]
+  audit_required_for: []             # e.g. [data export, download]
+
+# PR body when the repo has no pull request template.
+pr_template: |
+  **<What the PR does, in one sentence.>** <Scope caveat.>
+
+  <Ticket: KEY>
+
+  ## What this implements
+  <What a reviewer needs and won't find in the diff.>
+
+  ## Decisions
+  1. <The choice, stated as a claim.>
+     <Why, and what it costs.>
+
+# Per repository. Key = <owner>/<name>.
 repos:
   example-org/backend:
-    ci: make build && make test
-    commit: "Conventional Commits; Co-Authored-By trailer allowed"
+    path: ~/code/backend                 # main checkout
+    ci: make build && make test          # the full CI chain, not a subset
+    commit: "Conventional Commits"
   example-org/web-app:
+    path: ~/code/web-app
     ci: npm run validate
     commit: "Subject ≤50 chars; no trailers"
 ```

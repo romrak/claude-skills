@@ -11,13 +11,15 @@ Takes one Jira ticket to one reviewed pull request:
 3. **Start work**: assigns the ticket to you, moves it to In Progress and
    creates a git worktree.
 4. **Grilling**: settles what the code can answer itself and asks you the
-   rest, including a dedicated observability round.
+   rest, with an observability round when the change touches a runtime
+   entry point.
 5. **Plan**, then **TDD implementation**, one commit per task.
 6. **Local verification**: the exact CI chain, plus proof that the agreed
    metrics, logs and audit events appear.
-7. **Local review loop** before any push: a reviewer skill in a subagent,
-   plus the CodeRabbit CLI if you use it.
-8. **Pull request**, ready for review.
+7. **Local review loop** before any push: `code-review` for bugs and a
+   structure reviewer, each in a subagent, plus the CodeRabbit CLI if you use
+   it.
+8. **Pull request** from the repo's template, ready for review.
 
 Every write to Jira or GitHub waits for your explicit go-ahead. The only
 exception is claiming the ticket when you start work. Progress is kept in a
@@ -33,25 +35,41 @@ Run it with:
 ### Install
 
 ```bash
-git clone https://github.com/<you>/claude-skills.git
+mkdir -p ~/.claude/skills
+git clone https://github.com/romrak/claude-skills.git
 ln -s "$PWD/claude-skills/skills/jira-to-pr" ~/.claude/skills/jira-to-pr
 cp claude-skills/skills/jira-to-pr/config.example.md claude-skills/skills/jira-to-pr/config.md
 ```
 
-Then edit `config.md`: notes folder, worktree folder, Jira status names, the
-reviewer skill, and the CI command and commit rules for each repository.
+Then edit `config.md`: folders, Jira status names, reviewer, PR template,
+and each repository's checkout path, CI command and commit rules.
 `config.md` is git-ignored.
 
 ### Dependencies
 
-| Needed for | What |
-|---|---|
-| Jira | Atlassian MCP server (`getJiraIssue`, `editJiraIssue`, `transitionJiraIssue`) |
-| GitHub | `gh` CLI, signed in |
-| Grilling (Phase 2) | `grilling` and `domain-modeling` from [mattpocock/skills](https://github.com/mattpocock/skills) |
-| Planning (Phase 3) | `superpowers:writing-plans` ([superpowers](https://github.com/obra/superpowers)) |
-| Local review (Phase 6) | `thermo-nuclear-code-quality-review` from [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills/thermo-nuclear-code-quality-review), or any reviewer set in `config.md`; falls back to the built-in `code-review` |
-| Second reviewer (optional) | [CodeRabbit CLI](https://www.coderabbit.ai/cli), signed in |
+The skill checks these before it starts and names whatever is missing.
+
+| Needed for | What | Install |
+|---|---|---|
+| Jira | Atlassian MCP server: `getJiraIssue`, `atlassianUserInfo`, `editJiraIssue`, `transitionJiraIssue` and its transitions lookup | Connect Atlassian in Claude Code |
+| GitHub | `gh` CLI, signed in | [cli.github.com](https://cli.github.com) |
+| Grilling (Phase 2) | `grilling`, `domain-modeling` from [mattpocock/skills](https://github.com/mattpocock/skills) | see below |
+| Planning (Phase 3) | `superpowers:writing-plans` from [superpowers](https://github.com/obra/superpowers) | `/plugin install superpowers@claude-plugins-official` |
+| Bug review (Phase 6) | `code-review` | built into recent Claude Code |
+| Structure review (Phase 6) | `thermo-nuclear-code-quality-review` from [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills/thermo-nuclear-code-quality-review), or any reviewer set in `config.md` | see below |
+| Second opinion (optional) | [CodeRabbit CLI](https://www.coderabbit.ai/cli), signed in; set `coderabbit: on` | see link |
+| Nice to have | `run` skill, `/steward`, Explore agent | built into recent Claude Code; the skill works without them |
+
+Skills distributed as plain folders:
+
+```bash
+git clone --depth 1 https://github.com/mattpocock/skills.git /tmp/mp-skills
+cp -r /tmp/mp-skills/skills/productivity/grilling ~/.claude/skills/
+cp -r /tmp/mp-skills/skills/engineering/domain-modeling ~/.claude/skills/
+
+git clone --depth 1 https://github.com/cursor/plugins.git /tmp/cursor-plugins
+cp -r /tmp/cursor-plugins/thermos/skills/thermo-nuclear-code-quality-review ~/.claude/skills/
+```
 
 ## License
 
