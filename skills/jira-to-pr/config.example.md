@@ -13,6 +13,7 @@ is git-ignored, so your organization's names stay local.
 | `<slug>` | Kebab-case summary of the ticket, at most 5 words |
 | `<repo>` | Repository name without the owner, e.g. `backend` |
 | `<changed files>` | Filled in by the skill: the files the branch changed |
+| `<selected tests>` | Filled in by the skill: the tests covering the change |
 
 ## Settings
 
@@ -88,6 +89,13 @@ repos:
     path: ~/code/backend                 # main checkout
     ci: make build && make test          # the full CI chain, not a subset
     commit: "Conventional Commits"
+    # Suites CI runs only after merge, nightly or at deploy. Run locally in
+    # Phase 5 when `when` matches the changed files.
+    extra_tests:
+      - name: e2e
+        run: "cd tests/e2e && pytest <selected tests>"
+        when: ["src/api/**", "tests/e2e/**"]
+        needs: "local stack on localhost:8080 (docker compose up)"
     mutation: ""                         # optional, e.g. "mutmut run --paths-to-mutate <changed files>"
   example-org/web-app:
     path: ~/code/web-app

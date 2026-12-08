@@ -245,6 +245,8 @@ Call `superpowers:writing-plans` with these overrides:
   new test that guards behavior.
 - Docs criteria from the spec become tasks (or part of the behavior task
   they describe). Glossary changes and an ADR, if any, are their own tasks.
+- Behavior a post-merge suite covers (see Phase 5 step 2) gets its test
+  there in the same task.
 - Each `OBS-n` sits in the task that adds its entry point, not in a final
   "add metrics" task. Where the repo has a meter or span test seam, the
   signal gets a test (counter incremented on error, span present).
@@ -300,13 +302,30 @@ narrower unit test is an acceptable substitute only with the user's yes.
    `<config: repos.<owner>/<name>.ci>` (a string, or a map of component to
    command). Not configured: read the CI workflow
    or Makefile and run the full chain it runs, not a subset.
-2. `<config: repos.<owner>/<name>.mutation>` set: run it with
+2. **Tests CI does not run before merge**: post-merge, nightly or
+   deploy-time suites (end-to-end, integration, contract). They catch what
+   the pre-merge chain cannot, and a failure there lands on the default
+   branch, after review, when it costs the most. Use
+   `<config: repos.<owner>/<name>.extra_tests>`; not configured: read the CI
+   workflows triggered after merge (push to the default branch, schedule,
+   deploy pipelines), list their test suites and how to run them locally,
+   and ask which to use (then suggest adding them to config). For each suite
+   whose `when` matches the changed files:
+   - Run the part that covers this change (the test files, markers or tags
+     for the touched area), not the whole suite, unless it is quick.
+   - Its `needs` (a local stack, data sources, credentials) not met: offer
+     its setup command; declined or impossible: skip it and record "not run
+     locally: <suite>, <reason>" for the hand-off and the PR body.
+   - A new behavior the suite would normally cover (a new endpoint, a new
+     user flow) without a test there yet: add one, as part of the behavior
+     task or as its own task.
+3. `<config: repos.<owner>/<name>.mutation>` set: run it with
    `<changed files>` filled in. A surviving mutant in new code is a missing
    assertion; add it or record why not.
-3. User-visible behavior change: run the app and exercise it (`run` skill if
+4. User-visible behavior change: run the app and exercise it (`run` skill if
    available; otherwise the repo's documented start command).
-4. Walk the spec's acceptance criteria; mark each met with evidence.
-5. Spec has `OBS-n`: the evidence step in `references/observability.md`.
+5. Walk the spec's acceptance criteria; mark each met with evidence.
+6. Spec has `OBS-n`: the evidence step in `references/observability.md`.
 
 `state.md`: `phase: 5`.
 
@@ -359,7 +378,8 @@ that say the spec is wrong: stop, show them, back to Phase 2.
    is needed on git before 2.44); the merge-base keeps the branch on its
    original base. Confirm `git log origin/<default>..HEAD` shows no `fixup!`
    subjects, check each final message against the repo's commit rules, then
-   re-run Phase 5 step 1 once.
+   re-run Phase 5 step 1 once, and step 2 for suites whose area the review
+   fixes touched.
 2. Real size: `git diff --shortstat origin/<default>...HEAD -- . ':!<test
    paths>' ':!<generated paths>'` (the repo's own test and generated
    paths). Report it next to the plan's estimate; well over the estimate:
@@ -379,7 +399,8 @@ that say the spec is wrong: stop, show them, back to Phase 2.
 ## Phase 8: hand-off
 
 1. Show: PR link, acceptance criteria table with evidence, real vs estimated
-   size, skipped tools, `claim: manual` if Jira was pasted, follow-ups list.
+   size, skipped tools, suites not run locally, `claim: manual` if Jira was
+   pasted, follow-ups list.
 2. One gate, answered per item: move the ticket to `<config: jira.review>`
    and post a Jira comment linking the PR (give its text). `jira: pasted`:
    skip the gate and list both as manual steps.

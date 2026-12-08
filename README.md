@@ -14,7 +14,8 @@ Takes one Jira ticket to one reviewed pull request:
   you the rest, with an observability round when the change touches a
   runtime entry point.
 - **Phase 3, plan** and **Phase 4, TDD implementation**, one commit per task.
-- **Phase 5, local verification**: the exact CI chain, plus proof that the
+- **Phase 5, local verification**: the exact CI chain, the relevant parts
+  of suites CI only runs after merge (e2e, nightly), and proof that the
   agreed metrics, logs and audit events appear.
 - **Phase 6, local review loop** before any push: `code-review` for bugs and
   a structure reviewer, each in a subagent, plus the CodeRabbit CLI if you
