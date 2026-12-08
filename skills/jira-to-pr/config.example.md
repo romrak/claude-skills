@@ -50,7 +50,21 @@ observability:
   signals: [metrics, logs with trace id, spans around outbound calls, audit events]
   audit_required_for: []             # e.g. [data export, download]
 
-# PR body when the repo has no pull request template.
+# Warn before pushing when the diff (tests, generated files and pure
+# deletions excluded) is larger than this. A warning, not a block.
+diff_warn_lines: 400
+
+# Frontend guidance. When a change touches UI, these skills are consulted at
+# the named stage: grilling (questions), implement, review. Leave skills
+# empty to skip. paths is optional; without it the agent judges from files.
+frontend:
+  paths: []                          # e.g. ["src/ui/**", "**/*.tsx"]
+  skills: []
+  # - {skill: my-ui-text-skill, stage: implement}
+  # - {skill: my-a11y-review-skill, stage: review}
+
+# PR body when the repo has no pull request template. A "Rollout &
+# verification" part is always added.
 pr_template: |
   **<What the PR does, in one sentence.>** <Scope caveat.>
 
@@ -69,6 +83,7 @@ repos:
     path: ~/code/backend                 # main checkout
     ci: make build && make test          # the full CI chain, not a subset
     commit: "Conventional Commits"
+    mutation: ""                         # optional, e.g. "mutmut run --paths-to-mutate <changed files>"
   example-org/web-app:
     path: ~/code/web-app
     ci: npm run validate

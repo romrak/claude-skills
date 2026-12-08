@@ -19,7 +19,12 @@ Takes one Jira ticket to one reviewed pull request:
 7. **Local review loop** before any push: `code-review` for bugs and a
    structure reviewer, each in a subagent, plus the CodeRabbit CLI if you use
    it.
-8. **Pull request** from the repo's template, ready for review.
+8. **Pull request** from the repo's template, ready for review, with a
+   rollout and verification plan; then `/steward` watches it until merge.
+
+Along the way it checks every new dependency against its registry, keeps
+refactors and behavior changes in separate commits, updates docs when usage
+changes, and warns when the PR grows too big to review well.
 
 Every write to Jira or GitHub waits for your explicit go-ahead. The only
 exception is claiming the ticket when you start work. Progress is kept in a
@@ -58,6 +63,7 @@ The skill checks these before it starts and names whatever is missing.
 | Bug review (Phase 6) | `code-review` | built into recent Claude Code |
 | Structure review (Phase 6) | `thermo-nuclear-code-quality-review` from [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills/thermo-nuclear-code-quality-review), or any reviewer set in `config.md` | see below |
 | Second opinion (optional) | [CodeRabbit CLI](https://www.coderabbit.ai/cli), signed in; set `coderabbit: on` | see link |
+| Frontend guidance (optional) | any UI-text, accessibility or design skills you list under `frontend.skills` | yours; skipped when none |
 | Nice to have | `run` skill, `/steward`, Explore agent | built into recent Claude Code; the skill works without them |
 
 Skills distributed as plain folders:
