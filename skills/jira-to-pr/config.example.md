@@ -12,6 +12,7 @@ is git-ignored, so your organization's names stay local.
 | `<user>` | Your GitHub login (`gh api user -q .login`) |
 | `<slug>` | Kebab-case summary of the ticket, at most 5 words |
 | `<repo>` | Repository name without the owner, e.g. `backend` |
+| `<changed files>` | Filled in by the skill: the files the branch changed |
 
 ## Settings
 
@@ -50,18 +51,21 @@ observability:
   signals: [metrics, logs with trace id, spans around outbound calls, audit events]
   audit_required_for: []             # e.g. [data export, download]
 
-# Warn before pushing when the diff (tests, generated files and pure
-# deletions excluded) is larger than this. A warning, not a block.
+# Size limit in changed lines (tests, generated files and deletions
+# excluded). Used by the sizing gate and the plan's estimate: over it, the
+# skill proposes a split. A warning, not a block.
 diff_warn_lines: 400
 
-# Frontend guidance. When a change touches UI, these skills are consulted at
-# the named stage: grilling (questions), implement, review. Leave skills
-# empty to skip. paths is optional; without it the agent judges from files.
+# Frontend guidance. When a change touches UI, these skills run at the named
+# stage: grilling (their questions join the round), implement, review (in a
+# subagent). Leave skills empty to skip. paths is optional; without it the
+# agent judges from the changed files. path per skill: only for a
+# user-invoke-only skill, pointing at its SKILL.md.
 frontend:
   paths: []                          # e.g. ["src/ui/**", "**/*.tsx"]
   skills: []
   # - {skill: my-ui-text-skill, stage: implement}
-  # - {skill: my-a11y-review-skill, stage: review}
+  # - {skill: my-a11y-review-skill, stage: review, path: ~/.claude/skills/my-a11y-review-skill/SKILL.md}
 
 # PR body when the repo has no pull request template. A "Rollout &
 # verification" part is always added.

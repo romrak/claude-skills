@@ -26,6 +26,9 @@ Along the way it checks every new dependency against its registry, keeps
 refactors and behavior changes in separate commits, updates docs when usage
 changes, and warns when the PR grows too big to review well.
 
+After the PR merges and is deployed, run `/jira-to-pr ABC-1234` again: it
+checks the rollout signals and offers to clean up the worktree and branch.
+
 Every write to Jira or GitHub waits for your explicit go-ahead. The only
 exception is claiming the ticket when you start work. Progress is kept in a
 `state.md` per ticket, so a later session can resume where the last one
@@ -63,7 +66,7 @@ The skill checks these before it starts and names whatever is missing.
 | Bug review (Phase 6) | `code-review` | built into recent Claude Code |
 | Structure review (Phase 6) | `thermo-nuclear-code-quality-review` from [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills/thermo-nuclear-code-quality-review), or any reviewer set in `config.md` | see below |
 | Second opinion (optional) | [CodeRabbit CLI](https://www.coderabbit.ai/cli), signed in; set `coderabbit: on` | see link |
-| Frontend guidance (optional) | any UI-text, accessibility or design skills you list under `frontend.skills` | yours; skipped when none |
+| Frontend guidance (optional) | any UI-text, accessibility or design skills you list under `frontend.skills`, by stage | yours; skipped when none |
 | Nice to have | `run` skill, `/steward`, Explore agent | built into recent Claude Code; the skill works without them |
 
 Skills distributed as plain folders:
