@@ -1,0 +1,23 @@
+README.md
+  s_39c19af767dde5::t_c2d9c0f315fb16 17-18
+skills/jira-to-pr/SKILL.md
+  s_39c19af767dde5::t_e9414c319e3b15 248-249,305-322,325,327-328,381-382,402-403
+skills/jira-to-pr/config.example.md
+  s_39c19af767dde5::t_a351f2758b4731 16,92-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3ca146fb1c2ea924e98061c456c69ae0cebbba20",
+  "prompts": {},
+  "sessions": {
+    "s_39c19af767dde5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3088166d-80bb-4ab4-b1e9-4532383f1cb9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
