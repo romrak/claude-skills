@@ -29,19 +29,35 @@ comments, CI). It costs a few minutes; skip it only when the user says so.
    | A workflow gap that any user would hit | the phase file it belongs in, or `SKILL.md` if it is a rule for every phase |
    | A fact about a tool or codebase, not about this workflow | the user's memory, not the skill |
    | A one-off | dropped |
-3. **Draft** at most 7 changes, ranked by how much they would have saved in
-   this run. Each: the file, the exact new or changed text, and the run
-   event that motivates it. Prefer tightening an existing line to adding one;
-   a skill that only grows gets slower to follow.
-4. **Leak check**: the skill folder may be public. Names of the user's
+3. **Generalize** each workflow item before drafting. An incident is
+   evidence, not the change: ask which part of the workflow let it happen,
+   and propose at that level. Every proposal is one of:
+   - **Missing step**: the run needed a step no phase has (a demo, an eval
+     check, reading review comments before a push).
+   - **Better existing step**: a step ran but too late, too weakly or in the
+     wrong order (scope checked against a stale checkout, evals not re-run
+     after a fix).
+   - **General rule**: behavior that holds in every phase (log corrections
+     when they happen, never delete shared state you did not create).
+   Not a proposal: a rule about one kind of detail, such as one kind of
+   config value, limit, error code or tool quirk. Test each draft: would it
+   help on a ticket in a different domain, repo and language? No: lift it to
+   the step or rule it is an example of; that already exists: drop the
+   item (or keep the fact in memory, if it is one).
+4. **Draft** at most 7 changes, ranked by how much they would have saved in
+   this run. Each: its kind (missing step, better step, general rule), the
+   file, the exact new or changed text, and the run event that motivates it.
+   Prefer tightening an existing line to adding one; a skill that only grows
+   gets slower to follow.
+5. **Leak check**: the skill folder may be public. Names of the user's
    organization, internal tools, tickets and repos go only into `config.md`
    (git-ignored). Scan the drafted generic text for them before showing it.
-5. **Gate**: show the top 3 with one line each and ask "apply these / see
+6. **Gate**: show the top 3 with one line each and ask "apply these / see
    all / skip"; the user picks per item. Apply the picked
    ones in the skill's own folder (`cd -P` on the skill path resolves a
    symlinked install). If that folder is a git repo: one commit for the
    retro, and the push is its own gated step.
-6. Append the list, with what was picked, to `$NOTES/retro.md`, so a later
+7. Append the list, with what was picked, to `$NOTES/retro.md`, so a later
    retro sees what was already proposed and declined.
 
 `state.md`: `phase: 10`.
