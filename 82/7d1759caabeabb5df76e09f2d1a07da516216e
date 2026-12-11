@@ -1,0 +1,57 @@
+README.md
+  s_c3dbd446928459::t_4a173b0b0b294c 9-10,19-20,25-27,29-38,68-69,86-88
+skills/jira-to-pr/SKILL.md
+  s_c3dbd446928459::t_211d2d28a216fd 3,12-62,70-89,93-95,99-109,113-115,124-125
+skills/jira-to-pr/config.example.md
+  s_c3dbd446928459::t_b94efcf1d41229 17-19,57,60-78,115,123-132
+skills/jira-to-pr/phases/0-intake.md
+  s_c3dbd446928459::t_bf72875cd6581f 1-41
+skills/jira-to-pr/phases/1-sizing.md
+  s_c3dbd446928459::t_c22bbc0dd2c930 1-55
+skills/jira-to-pr/phases/10-retro.md
+  s_c3dbd446928459::t_e00d0630f9d1d8 1-47
+skills/jira-to-pr/phases/2-grill.md
+  s_c3dbd446928459::t_cc7add86f8c4e2 1-84
+skills/jira-to-pr/phases/3-plan.md
+  s_c3dbd446928459::t_fc03f9947fc127 1-42
+skills/jira-to-pr/phases/4-implement.md
+  s_c3dbd446928459::t_5aae1429b662af 1-38
+skills/jira-to-pr/phases/6-review.md
+  s_c3dbd446928459::t_c792a2bc554701 1-50
+skills/jira-to-pr/phases/7-demo.md
+  s_c3dbd446928459::t_fc40c182fbc3e7 1-37
+skills/jira-to-pr/phases/8-pr.md
+  s_c3dbd446928459::t_713170c1c3ad33 1-50
+skills/jira-to-pr/phases/9-handoff.md
+  s_c3dbd446928459::t_69f4b3bdc463da 1-62
+skills/jira-to-pr/references/llm-evals.md
+  s_c3dbd446928459::t_c39d697d9ed6fe 1-54
+skills/jira-to-pr/references/resume.md
+  s_c3dbd446928459::t_e30288daabc819 4-7,9-13,15-21,39-40
+skills/jira-to-pr/references/state.md
+  s_8b8f32d239a209::t_6ff1850a7ee830 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "827d1759caabeabb5df76e09f2d1a07da516216e",
+  "prompts": {},
+  "sessions": {
+    "s_8b8f32d239a209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a9820a864e56d51f7",
+        "model": "unknown"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    },
+    "s_c3dbd446928459": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd2083e1-d662-43ff-aa6c-dc76a96a7f98",
+        "model": "unknown"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
