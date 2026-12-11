@@ -29,6 +29,10 @@ prompt):
    stops it reusing the previous round's checkpoint. Not installed or not
    signed in: skip it, note it in the hand-off.
 
+A reviewer whose output says it did not review the files (no files
+reviewed, "no fresh review performed", a timeout) counts as skipped, not
+clean: re-run it once, then note it in the hand-off.
+
 Then you triage each finding against the code. **Blocking** = correctness,
 security, contract, a test that cannot fail, or a failed own check. A
 reviewer's own "blocker" labels count only when they fall in these

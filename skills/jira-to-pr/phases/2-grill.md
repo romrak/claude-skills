@@ -7,7 +7,9 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
 - Grilling's closing "shared understanding?" confirmation is the spec gate
   below; do not ask it separately.
 - Settle code-answerable facts yourself (inline or the fact-finding agent
-  grilling uses); record them in the spec as "decided from code: …".
+  grilling uses); record them in the spec as "decided from code (at <sha>): …", naming
+  the commit you read them at: the default branch moves during a run, and a
+  fact without its commit cannot be re-checked.
   Production numbers (latencies, volumes, error rates) are facts too: look
   them up with `<config: observability.tools>` (or whatever logs and metrics
   tools this session has) before asking, and put the numbers in the
