@@ -10,11 +10,8 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   grilling uses); record them in the spec as "decided from code: …".
   Production numbers (latencies, volumes, error rates) are facts too: look
   them up with `<config: observability.tools>` (or whatever logs and metrics
-  tools this session has) before asking, and put the
-  numbers in the question. Proposing a new limit (a timeout, a size cap):
-  first find where the existing ones come from (proxies, callers, other
-  services) and what production really uses; a value that ignores them
-  comes back as rework.
+  tools this session has) before asking, and put the numbers in the
+  question.
 - A question whose answer is in `<config: defaults>` is not asked: record the
   default in the spec as "decided by default: …". The spec gate shows them,
   so the user can still override one.
@@ -25,9 +22,6 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   egress, performance limits, and **rollout**: how it reaches production
   (flag, staged or canary rollout), what proves it healthy there, and how to
   roll back.
-- A new config value next to an existing one with a similar name (two
-  timeouts, two limits): ask whether one value can serve both before adding
-  it. Two near-identical knobs confuse operators.
 - **Docs**: if the change alters how anyone builds, uses, configures or
   releases this code, an acceptance criterion names the docs to update
   (README, API reference, changelog); removed code takes its docs with it.
