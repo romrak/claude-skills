@@ -1,0 +1,19 @@
+skills/jira-to-pr/phases/2-grill.md
+  s_c3dbd446928459::t_6d4cf61378cfd2 13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fc7df3fef280ee3409a104102605f5efe38dd249",
+  "prompts": {},
+  "sessions": {
+    "s_c3dbd446928459": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd2083e1-d662-43ff-aa6c-dc76a96a7f98",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
