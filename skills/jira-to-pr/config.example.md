@@ -14,6 +14,9 @@ is git-ignored, so your organization's names stay local.
 | `<repo>` | Repository name without the owner, e.g. `backend` |
 | `<changed files>` | Filled in by the skill: the files the branch changed |
 | `<selected tests>` | Filled in by the skill: the tests covering the change |
+| `<default>` | The repo's default branch (`main`, `master`) |
+| `<set>`, `<out>` | Filled in by the skill: an eval set, its result file |
+| `<repeats>` | `defaults.evals.repeats` |
 
 ## Settings
 
@@ -51,7 +54,27 @@ coderabbit: off
 # always required. Adjust to your stack.
 observability:
   signals: [metrics, logs with trace id, spans around outbound calls, audit events]
+  tools: ""                          # where to look up production numbers, e.g. "the metrics and logs MCP server"
   audit_required_for: []             # e.g. [data export, download]
+
+# Answers the skill uses instead of asking. Free-form; each is named where
+# you see it (spec, plan, demo brief), so you can still override it.
+defaults:
+  evals:
+    dataset_source: ""               # e.g. "the eval platform's UI, through the user's browser session"
+    browser: ""                      # browser tool for sources that need your sign-in; empty: ask once
+    context: ""                      # e.g. "with a feature flag on" when the change reads such context
+    repeats: 3
+  local_stack:
+    replace_service_image: "yes: tag the current image first, restore at hand-off"
+
+# Demo recording (Phase 7). Leave skill empty to skip demos.
+demo:
+  skill: ""                          # e.g. a screen-recording skill you have installed
+  path: ""                           # its SKILL.md, only for a user-invoke-only skill
+  theme: ""                          # e.g. your product theme
+  length: "about 60-90 s"
+  base_url: http://localhost:8080    # the local app
 
 # Size limit in changed lines (tests, generated files and deletions
 # excluded). Used by the sizing gate and the plan's estimate: over it, the
@@ -89,6 +112,7 @@ repos:
     path: ~/code/backend                 # main checkout
     ci: make build && make test          # the full CI chain, not a subset
     commit: "Conventional Commits"
+    setup: make dev                      # run once in a new worktree and after a rebase
     # Suites CI runs only after merge, nightly or at deploy. Run locally in
     # Phase 5 when `when` matches the changed files.
     extra_tests:
@@ -96,6 +120,16 @@ repos:
         run: "cd tests/e2e && pytest <selected tests>"
         when: ["src/api/**", "tests/e2e/**"]
         needs: "local stack on localhost:8080 (docker compose up)"
+    # LLM evals (Phase 2 selects, Phase 5 runs). Omit when the repo has none.
+    evals:
+      - name: agent evals
+        when: ["src/agent/**", "src/prompts/**"]   # mirror the CI eval job's path filter
+        select: "map the changed endpoint, prompt or skill to the eval sets whose cases call it"
+        datasets: "evals/datasets/<set>.jsonl"
+        run: "eval-cli run --host http://localhost:8080 --dataset <set> --runs <repeats> --json <out>"
+        baseline: "same sets on a build of the merge-base"
+        pass: "no worse than the baseline beyond its run-to-run noise"
+        needs: "local stack with the branch's service; model API keys"
     mutation: ""                         # optional, e.g. "mutmut run --paths-to-mutate <changed files>"
   example-org/web-app:
     path: ~/code/web-app

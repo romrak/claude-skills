@@ -1,16 +1,24 @@
 # Resume
 
 Read this when `$NOTES/state.md` already exists: the ticket was started in an
-earlier session. Read `state.md`, `spec.md` and `plan.md` first; a new
-session has no other context.
+earlier session. Read `state.md` (keys: `references/state.md`), `spec.md`
+and `plan.md` first; a new session has no other context. A `state.md` from
+before the demo phase existed numbers the phases 0-8: its `7` is today's 8
+(PR open) and its `done` is today's 9 (handed off, not merged).
 
-1. **`pr` is set** (phase 7 or later, even if the session ended at the
-   Phase 8 gate): `gh pr view <pr> --json state`.
+`restore` is not `none`: first tell the user what is still swapped or seeded
+on the local stack, and how to put it back.
+
+1. **`pr` is set** (phase 8 or later, even if the session ended at the
+   Phase 9 gate): `gh pr view <pr> --json state`.
    - MERGED: ask whether the change is deployed. Yes: run the post-merge
-     check (SKILL.md, Phase 8). Then offer the cleanup. Stop.
-   - Still open: if `phase` is not `done`, finish Phase 8 first (its gate,
-     then `phase: done`). Then say the PR is waiting for review and end with
-     the `/steward` line (SKILL.md, Phase 8). Stop.
+     check (`phases/9-handoff.md`, "After merge"). Then offer the cleanup,
+     and Phase 10 if the user corrected you in this session. Stop.
+   - Still open: `phase` below 10: finish what is left of Phase 9 (its
+     gate) and Phase 10 first. Then read the PR's new review comments and
+     its CI (`phases/9-handoff.md`, "Review comments" and "Failing CI"):
+     handle them (then Phase 10 if the user corrected you), or say the PR
+     is waiting for review and end with the Phase 9 step 5 line. Stop.
    - Closed without merge: report it and stop.
 2. `git -C <checkout> fetch origin`. `worktree: none` (Underspecified ticket
    before "Start work"): skip steps 4 and 5 and keep reading code from the
@@ -28,4 +36,5 @@ session has no other context.
    plan tasks, show the match, ask, and update `state.md`. Continue at the
    first task without a commit. The ancestor check fails: show `git log` and
    ask.
-6. Tell the user "resuming <KEY> after Phase <phase>" and continue.
+6. Tell the user "resuming <KEY> after Phase <phase>", read
+   `phases/<phase + 1>-*.md` and continue there.

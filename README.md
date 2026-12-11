@@ -6,7 +6,8 @@ Skills for [Claude Code](https://claude.com/claude-code).
 
 Takes one Jira ticket to one reviewed pull request:
 
-- **Phase 0, intake**: checks the assignee, status and existing work.
+- **Phase 0, intake**: checks the assignee, status and existing work, and
+  which asks the code already covers.
 - **Phase 1, sizing gate**: proposes sub-tasks if the ticket is too big;
   then assigns the ticket to you, moves it to In Progress and creates a git
   worktree.
@@ -15,15 +16,26 @@ Takes one Jira ticket to one reviewed pull request:
   runtime entry point.
 - **Phase 3, plan** and **Phase 4, TDD implementation**, one commit per task.
 - **Phase 5, local verification**: the exact CI chain, the relevant parts
-  of suites CI only runs after merge (e2e, nightly), and proof that the
+  of suites CI only runs after merge (e2e, nightly), the LLM eval sets the
+  change can reach (branch against the default branch), and proof that the
   agreed metrics, logs and audit events appear.
 - **Phase 6, local review loop** before any push: `code-review` for bugs and
   a structure reviewer, each in a subagent, plus the CodeRabbit CLI if you
   use it.
-- **Phase 7, pull request** from the repo's template, ready for review, with
+- **Phase 7, demo**: a short captioned video of the change, recorded with
+  the demo skill you configure, when the change is visible to a user.
+- **Phase 8, pull request** from the repo's template, ready for review, with
   a rollout and verification plan.
-- **Phase 8, hand-off**: moves the ticket to review (with your yes); then
-  `/steward` watches the PR until merge.
+- **Phase 9, hand-off**: moves the ticket to review (with your yes); then
+  review comments and failing CI are handled in the same session, or by
+  running `/jira-to-pr ABC-1234` again later.
+- **Phase 10, retrospective**: lists what you had to answer or correct
+  during the run and proposes changes to the skill or its config, so the
+  next run asks less.
+
+`SKILL.md` is the workflow; each phase's steps are in `phases/`. Answers you
+always give the same way (demo theme, where eval datasets come from) go
+under `defaults` in `config.md` and are no longer asked.
 
 Along the way it checks every new dependency against its registry, keeps
 refactors and behavior changes in separate commits, updates docs when usage
@@ -53,7 +65,8 @@ cp claude-skills/skills/jira-to-pr/config.example.md claude-skills/skills/jira-t
 ```
 
 Then edit `config.md`: folders, Jira status names, reviewer, PR template,
-and each repository's checkout path, CI command and commit rules.
+defaults, demo, and each repository's checkout path, CI command, commit
+rules and LLM eval suites.
 `config.md` is git-ignored.
 
 ### Dependencies
@@ -70,7 +83,9 @@ The skill checks these before it starts and names whatever is missing.
 | Structure review (Phase 6) | `thermo-nuclear-code-quality-review` from [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills/thermo-nuclear-code-quality-review), or any reviewer set in `config.md` | see below |
 | Second opinion (optional) | [CodeRabbit CLI](https://www.coderabbit.ai/cli), signed in; set `coderabbit: on` | see link |
 | Frontend guidance (optional) | any UI-text, accessibility or design skills you list under `frontend.skills`, by stage | yours; skipped when none |
-| Nice to have | `run` skill, `/steward`, Explore agent | built into recent Claude Code; the skill works without them |
+| LLM evals (optional) | what your eval suite needs locally (a running stack, model keys, a browser session for datasets), set per repo under `evals` | yours; no eval step when none |
+| Demo (optional) | a screen-recording skill, set as `demo.skill` | yours; no demo when empty |
+| Nice to have | `run` skill, Explore agent | built into recent Claude Code; the skill works without them |
 
 Skills distributed as plain folders:
 
