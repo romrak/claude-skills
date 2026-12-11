@@ -9,8 +9,9 @@ Goal: the user knows what shipped, what was skipped, and what is left.
    evals, test data created on the local stack). Suites recorded "not run
    locally": read their CI result once it finishes and add it.
 2. One gate, answered per item: move the ticket to `<config: jira.review>`
-   (the transition whose target status it is) and post a Jira comment
-   linking the PR (give its text). `jira: pasted`: skip the gate and list
+   (the transition whose target status it is) and, unless `<config: jira.links_prs>` is on
+   (the tracker links PRs itself), post a Jira comment linking the PR (give
+   its text). `jira: pasted`: skip the gate and list
    both as manual steps.
 3. `state.md`: `phase: 9`.
 4. Run Phase 10 (retrospective) now, while the session still holds the

@@ -35,6 +35,7 @@ jira:
   in_progress: In Progress
   review: In Review                  # offered (gated) after the PR opens
   stop: [In Review, Done, Closed]    # the skill stops
+  links_prs: off   # on: the tracker links PRs itself (e.g. Jira-GitHub integration); skip the PR-link comment
 
 # Structure reviewer, run in Phase 6 next to the built-in `code-review`
 # (which looks for bugs). Install: see the README.
