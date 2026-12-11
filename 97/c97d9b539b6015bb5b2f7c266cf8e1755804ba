@@ -1,0 +1,19 @@
+skills/jira-to-pr/phases/10-retro.md
+  s_c3dbd446928459::t_dd7d056bb39db5 32-52,55,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "97c97d9b539b6015bb5b2f7c266cf8e1755804ba",
+  "prompts": {},
+  "sessions": {
+    "s_c3dbd446928459": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd2083e1-d662-43ff-aa6c-dc76a96a7f98",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
