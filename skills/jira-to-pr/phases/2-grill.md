@@ -24,6 +24,10 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   egress, performance limits, and **rollout**: how it reaches production
   (flag, staged or canary rollout), what proves it healthy there, and how to
   roll back.
+  A decision whose outcome depends on model behavior (what an LLM is told,
+  or what it is given to read) gets "measure A vs B" as the recommended
+  answer, with the eval cases named, not a recommendation from reasoning
+  alone.
 - **Docs**: if the change alters how anyone builds, uses, configures or
   releases this code, an acceptance criterion names the docs to update
   (README, API reference, changelog); removed code takes its docs with it.
@@ -47,9 +51,11 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   No match: write "no eval: <reason>" in the spec. The repo has no `evals`
   entry: the opening section of `../references/llm-evals.md` says how to
   find its eval job; do that before writing "no eval".
-- **Demo**: the change is user-visible (UI, or an API a person calls) and
+- **Demo**: the change behaves differently for anyone (UI, an API a person
+  calls, LLM output; flag-gated or backend-only included) and
   `<config: demo.skill>` is not empty: an acceptance criterion `DEMO` names what the demo
-  shows, in 2-4 scenes. Otherwise "no demo: <reason>".
+  shows, in 2-4 scenes, baseline vs branch on the same data, flag on.
+  "No demo: <reason>" only when nothing behaves differently.
 - Bug: the agreed root cause and repro steps.
 - **At most 3 rounds.** Questions still open after round 3 go into the spec
   under "Open questions" with your recommended answers, and the spec gate

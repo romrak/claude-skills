@@ -8,7 +8,9 @@ Goal: the user knows what shipped, what was skipped, and what is left.
    list, and local state to restore (a service image swapped for the demo or
    evals, test data created on the local stack). Suites recorded "not run
    locally": read their CI result once it finishes and add it.
-2. One gate, answered per item: move the ticket to `<config: jira.review>`
+2. Look up the issue's transitions first: some issue types (sub-tasks) have
+   no `<config: jira.review>` status; none: say so and leave the status.
+   One gate, answered per item: move the ticket to `<config: jira.review>`
    (the transition whose target status it is) and, unless `<config: jira.links_prs>` is on
    (the tracker links PRs itself), post a Jira comment linking the PR (give
    its text). `jira: pasted`: skip the gate and list

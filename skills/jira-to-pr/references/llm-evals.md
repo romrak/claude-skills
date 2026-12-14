@@ -42,7 +42,10 @@ suite in this repo" in the spec.
 3. **Baseline and branch**: run the chosen sets on the default branch
    (`baseline`: usually an image built from the merge-base) and on the branch,
    same data, same repeats.
-4. **Judge**: `pass` decides; without one, the branch passes when it is no
+4. **Judge**: first read a sample of the actual outputs (at least one per
+   case and variant) against the ground truth. A judge that passes a
+   known-wrong answer is not evidence: score those cases by hand or with a
+   deterministic check, and say so in `evals.md`. Then `pass` decides; without one, the branch passes when it is no
    worse than the baseline beyond the run-to-run noise of the baseline. A
    case that fails on both is not this change's failure; say so.
 5. Write `$NOTES/evals.md`: per set and pass, baseline vs branch, pass rate,

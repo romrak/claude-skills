@@ -14,7 +14,9 @@ the resume point and the unit reviewers read.
    the run really collected the test: "0 tests ran" proves nothing. A common
    cause in zsh: arguments stored in one variable reach the test runner as a
    single argument; use an array or a function.
-4. Commit, then `state.md`: `last_task`, `last_sha`.
+4. Commit only after the task's tests and the formatter on the touched
+   files pass, chained with `&&` so a failure stops the commit; then
+   `state.md`: `last_task`, `last_sha`.
 
 **Refactor task:** run the existing tests (green), make the change without
 touching test files, run them again (green), commit, update `state.md`. No
