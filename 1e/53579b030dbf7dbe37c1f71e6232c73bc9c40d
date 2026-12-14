@@ -1,0 +1,25 @@
+skills/jira-to-pr/phases/2-grill.md
+  s_1322bff0c075ed::t_89a1553786a569 27-30,54-55,57-58
+skills/jira-to-pr/phases/4-implement.md
+  s_1322bff0c075ed::t_4e6c9dbc73cfe2 17-19
+skills/jira-to-pr/phases/9-handoff.md
+  s_1322bff0c075ed::t_4c3a958a97996d 11-13
+skills/jira-to-pr/references/llm-evals.md
+  s_1322bff0c075ed::t_6fe012b124d700 45-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1e53579b030dbf7dbe37c1f71e6232c73bc9c40d",
+  "prompts": {},
+  "sessions": {
+    "s_1322bff0c075ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb407a50-92f0-44c1-a6f8-25b84fad2908",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
