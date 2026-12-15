@@ -115,13 +115,13 @@ async function jiraLink($: any, ticket: Ticket, state: State): Promise<string | 
 const BAND_W = 1000
 const BAND_H = 150
 /** The workflow in one row, for the band above the prompt. */
-function bandSvg(done: number): string {
+function bandSvg(done: number, waiting = false): string {
   const sy = 88
   const r = 15
   const x = (i: number) => 50 + i * 90
   const laneY = (lane: number) => 52 - lane * 16
   const green = '#3ee39a'
-  const amber = '#ffb547'
+  const amber = waiting ? '#6cb6ff' : '#ffb547'
   const dim = '#5b6478'
   const sub = '#8f98ab'
   const red = '#ff6b6b'
@@ -220,7 +220,7 @@ function bandSvg(done: number): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${BAND_W}" height="${BAND_H}" viewBox="0 0 ${BAND_W} ${BAND_H}">${out.join('')}</svg>`
 }
 
-type View = { key: string; done: number; pr: string | null; jira: string | null; mtimeMs: number }
+type View = { key: string; done: number; gate: string | null; pr: string | null; jira: string | null; mtimeMs: number }
 
 // What the band draws, worked out on the clock so a redraw reads no file.
 let view: View | null = null
@@ -241,6 +241,7 @@ async function refresh($: any): Promise<void> {
   view = {
     key: ticket.key,
     done: finished(state),
+    gate: state.gate && state.gate !== 'none' ? state.gate : null,
     pr: (state.pr ?? '').match(/https?:\/\/\S+/)?.[0] ?? null,
     jira: await jiraLink($, ticket, state),
     mtimeMs: ticket.mtimeMs,
@@ -296,9 +297,12 @@ export const register: Register = on => {
     await read($, seen)
     if (!view) await refresh($)
     if (!view) return next(e)
-    const { key, done, pr, jira } = view
+    const { key, done, gate, pr, jira } = view
     const { Box, Text, Link, Svg } = $.ui.resolve(e) as any
-    const label = done >= PHASES.length ? 'workflow complete' : `phase ${done} · ${PHASES[done]?.[0] ?? ''}`
+    const label =
+      done >= PHASES.length
+        ? 'workflow complete'
+        : `phase ${done} · ${PHASES[done]?.[0] ?? ''}${gate ? ` · waiting for you: ${gate}` : ''}`
     const width = Math.max(420, Math.min(1400, (e.props.bodyColumns ?? 110) * 8))
     return (
       <Box flexDirection="column">
@@ -309,7 +313,7 @@ export const register: Register = on => {
           {pr && <Link href={pr} label={`PR ${pr.split('/').pop()}`} />}
         </Box>
         <Svg
-          source={bandSvg(done)}
+          source={bandSvg(done, gate !== null)}
           alt={`${key}: ${done} of ${PHASES.length} workflow phases done; ${label}`}
           width={width}
           height={Math.round((width * BAND_H) / BAND_W)}

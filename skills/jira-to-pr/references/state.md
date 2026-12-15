@@ -20,9 +20,10 @@ pr: <url> | none
 restore: <list> | none   # local state to put back (swapped images, test data)
 snapshots: <list: path + restore command> | none   # data loss only
 open_questions: <list> | none
+gate: none | <what the user must answer>   # set right before every gate message, none once answered
 ```
 
-`phase`, `pr` and `jira_url` are also read by the optional progress band
+`phase`, `pr`, `jira_url` and `gate` are also read by the optional progress band
 (`mods/jira-to-pr-progress` in the skill's repository): keep their format.
 
 Other files in `$NOTES`: `spec.md`, `plan.md`, `evals.md` (eval results),

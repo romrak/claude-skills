@@ -18,8 +18,10 @@ Then the reviewers, in parallel, each in its own general-purpose subagent
 (read `../references/running-configured-skills.md` first: run mode and
 prompt):
 1. **Bugs: `code-review`** (built-in skill), called with args
-   `medium origin/<default>...HEAD` so it reviews the branch, not the empty
-   working-tree diff.
+   `medium <worktree path>`: it reviews the session's working directory,
+   not the subagent's `cd`, so the worktree path is its target. Output that
+   names files outside `git diff origin/<default>...HEAD`: discard it and
+   do the bug review inline on that diff.
 2. **Structure: `<config: reviewer.skill>`**.
 3. **Frontend**, if the diff touches UI: the `review`-stage skills in
    `<config: frontend.skills>`. None configured: skip.

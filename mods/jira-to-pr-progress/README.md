@@ -14,7 +14,8 @@ hides the band, and the band's own `[-]` collapses it.
 
 The Jira link is the run's `jira_url` in `state.md`, else the first
 `…atlassian.net/browse/` link in the run's own notes; without one, only the PR
-link shows. The drawing needs the
+link shows. While `gate` in `state.md` names a question, the current phase
+turns blue and the text line reads "waiting for you: <gate>". The drawing needs the
 Claude Code desktop app; the terminal shows the text line alone.
 
 ## Install
