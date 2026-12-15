@@ -98,6 +98,18 @@ git clone --depth 1 https://github.com/cursor/plugins.git /tmp/cursor-plugins
 cp -r /tmp/cursor-plugins/thermos/skills/thermo-nuclear-code-quality-review ~/.claude/skills/
 ```
 
+### Progress band (optional)
+
+[`mods/jira-to-pr-progress`](mods/jira-to-pr-progress) draws the run above the
+prompt: the phases in one row, the loops between them, the current phase
+animated, and links to the ticket and the PR. It turns on when `/jira-to-pr`
+runs; the desktop app draws it, a terminal shows its text line. Commands and
+details are in its README. Install it once:
+
+```
+/plugin install jira-to-pr-progress --marketplace romrak/claude-skills
+```
+
 ## License
 
 MIT

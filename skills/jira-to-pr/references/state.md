@@ -10,6 +10,7 @@ checkout: <path>         # the repo's main checkout
 worktree: <path> | none
 branch: <name> | none
 jira: live | pasted      # pasted = Jira was unreachable
+jira_url: <the ticket's browse URL> | none
 claim: done | pending | manual
 claimed_from: <assignee>, <status>   # before Start work, for undo
 size_override: none | one-pr (<accepted signals>)   # user kept one PR
@@ -20,6 +21,9 @@ restore: <list> | none   # local state to put back (swapped images, test data)
 snapshots: <list: path + restore command> | none   # data loss only
 open_questions: <list> | none
 ```
+
+`phase`, `pr` and `jira_url` are also read by the optional progress band
+(`mods/jira-to-pr-progress` in the skill's repository): keep their format.
 
 Other files in `$NOTES`: `spec.md`, `plan.md`, `evals.md` (eval results),
 `demo/` (scenes and video), `retro.md`.

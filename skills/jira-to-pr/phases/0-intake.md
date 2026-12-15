@@ -38,4 +38,4 @@ Input is a Jira URL or key (`ABC-1234`). None given: ask for it and stop.
    "already done: …" and "elsewhere: …" in one line each. Either is not
    empty: wait for the user to confirm the narrowed scope before sizing.
 8. Classify **bug** (needs a reproduction) or **change** (needs acceptance
-   criteria). Write `state.md` (`phase: 0`).
+   criteria). Write `state.md` (`phase: 0`, `jira_url` from the issue).

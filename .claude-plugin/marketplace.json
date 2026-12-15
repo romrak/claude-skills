@@ -1,0 +1,11 @@
+{
+  "name": "claude-skills",
+  "owner": { "name": "Roman Rakus" },
+  "plugins": [
+    {
+      "name": "jira-to-pr-progress",
+      "source": "./mods/jira-to-pr-progress",
+      "description": "Progress band above the prompt for the jira-to-pr skill"
+    }
+  ]
+}
