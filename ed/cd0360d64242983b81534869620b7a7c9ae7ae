@@ -1,0 +1,25 @@
+mods/jira-to-pr-progress/README.md
+  s_0f7e6348b9f623::t_6df26f24fa2459 17-18
+mods/jira-to-pr-progress/hooks/register.tsx
+  s_0f7e6348b9f623::t_1461dd0356dd4c 118,124,223,244,300,302-305,316
+skills/jira-to-pr/phases/6-review.md
+  s_0f7e6348b9f623::t_ca944e01d6a2b5 21-24
+skills/jira-to-pr/references/state.md
+  s_0f7e6348b9f623::t_bcf18d33a83ee6 23,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "edcd0360d64242983b81534869620b7a7c9ae7ae",
+  "prompts": {},
+  "sessions": {
+    "s_0f7e6348b9f623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5462b0b0-3146-4bec-b24c-9f989b83ec6d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
