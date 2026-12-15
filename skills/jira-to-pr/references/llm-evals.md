@@ -1,20 +1,24 @@
 # LLM evals
 
 Read this in Phase 2 (selecting), Phase 5 (running, and re-selecting on the
-real diff) and Phase 6 (re-selecting after review fixes). An LLM eval is a set
+real diff), Phase 6 (re-selecting after review fixes) and Phase 8 (new
+variants after the rebase). An LLM eval is a set
 of model-graded cases run against the service. A change can break the model's
 behavior while every unit test stays green, so a touched eval area is always
 checked, and the check is visible in the spec, the plan and the PR.
 
 Config: `<config: repos.<owner>/<name>.evals>`, a list of eval suites, each
 with `name`, `when` (path globs), `select` (how to map a changed area to eval
-sets), `run`, `datasets` (where cases come from), `baseline`, `pass` and
-`needs`. A repo with no `evals` entry: look for an eval job in CI (a workflow
-whose path filter names prompts, agents or model calls). Found one: ask the
-user once how to run it locally and suggest the config entry. None: "no eval
-suite in this repo" in the spec.
+sets), `run`, `datasets` (where cases come from), `baseline`, `pass`, `needs`
+and `variants`: the prompt or model variants the code picks per provider, each
+`{name, when, run}`, where `when` globs mark the files that reach it (its
+overrides and the base files it inherits), and `run` says how to switch the
+local stack to it. A repo with no `evals` entry: look for an eval job in CI (a
+workflow whose path filter names prompts, agents or model calls). Found one:
+ask the user once how to run it locally and suggest the config entry. None:
+"no eval suite in this repo" in the spec.
 
-## Selecting (Phase 2, again in Phases 5 and 6)
+## Selecting (Phase 2, again in Phases 5 and 6; step 4 again in Phase 8)
 
 1. Match the files the change touches (planned in Phase 2, real in Phase 6)
    against each suite's `when`. No match: "no eval: <reason>" in the spec.
@@ -27,7 +31,15 @@ suite in this repo" in the spec.
    an agent, stored memory, knowledge documents): run the sets with that
    context too, as a separate pass. No existing case uses it: write one or
    two cases for it, in the suite's dataset format, kept in `$NOTES`.
-4. Each chosen set becomes `EVAL-n` in the spec. Answers from
+4. The code picks a prompt or model variant per provider or model family
+   (override folders, per-model templates, a self-hosted model): list the
+   variants. Each one the change reaches is a separate pass. A variant that
+   overrides what the change edits keeps the old behavior: that is a scope
+   question for the grill round (found later: stop and ask the user), not
+   only an extra pass. No `variants` entry for one: ask once how to run it
+   locally and suggest the entry.
+5. Each chosen set, with its passes (context, variants), becomes `EVAL-n` in
+   the spec. Answers from
    `<config: defaults>` (dataset source, context, repeats) are not asked.
 
 ## Running (Phase 5)
@@ -38,12 +50,14 @@ suite in this repo" in the spec.
    `$NOTES/evals/` with its source and date.
 2. **Context**: seed what step 3 of Selecting needs into the local stack with
    ids of your own (prefix them with the ticket key). Record every object you
-   create (hard rule "Shared local state", `SKILL.md`).
+   create (hard rule "Shared local state", `SKILL.md`). A variant pass
+   (baseline and branch both): switch the stack with its `run` and record
+   it in `restore`; switch back afterwards and drop it from `restore`.
 3. **Baseline and branch**: run the chosen sets on the default branch
    (`baseline`: usually an image built from the merge-base) and on the branch,
    same data, same repeats.
 4. **Judge**: first read a sample of the actual outputs (at least one per
-   case and variant) against the ground truth. A judge that passes a
+   case and pass) against the ground truth. A judge that passes a
    known-wrong answer is not evidence: score those cases by hand or with a
    deterministic check, and say so in `evals.md`. Then `pass` decides; without one, the branch passes when it is no
    worse than the baseline beyond the run-to-run noise of the baseline. A

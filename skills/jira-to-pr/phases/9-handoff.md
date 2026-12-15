@@ -6,7 +6,8 @@ Goal: the user knows what shipped, what was skipped, and what is left.
    `EVAL-n` and `DEMO` included), real vs estimated size, skipped tools,
    suites not run locally, `claim: manual` if Jira was pasted, follow-ups
    list, and local state to restore (a service image swapped for the demo or
-   evals, test data created on the local stack). Suites recorded "not run
+   evals, test data created on the local stack), and `snapshots` with their
+   size (kept until after merge). Suites recorded "not run
    locally": read their CI result once it finishes and add it.
 2. Look up the issue's transitions first: some issue types (sub-tasks) have
    no `<config: jira.review>` status; none: say so and leave the status.
@@ -59,7 +60,8 @@ the failed jobs and say why. A real failure is fixed like a review comment.
   PR's Rollout & verification signals (dashboards, logs, error rates) and
   report healthy or not. A regression means the rollback plan, not a quick
   patch. Automated canary analysis belongs to CI and deploy tooling.
-- Offer to remove the worktree and branch (`git worktree remove <path>`,
+- Offer to delete the `snapshots` of shared data, and to remove the worktree
+  and branch (`git worktree remove <path>`,
   `git branch -D <branch>`: `-D` because a squash-merged branch never counts
   as merged); keep `$NOTES` as the record of decisions.
 - `state.md`: `phase: done`.

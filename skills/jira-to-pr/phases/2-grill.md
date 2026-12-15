@@ -47,7 +47,8 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   change will touch against `<config: repos.<owner>/<name>.evals>` (see
   `../references/llm-evals.md`, "Selecting"). Each matching eval set becomes
   an acceptance criterion `EVAL-n` ("<set> passes per the suite's `pass`"), with the context it needs (feature flags,
-  agent, memory, documents) when the change behaves differently with it.
+  agent, memory, documents) when the change behaves differently with it,
+  and a pass per prompt or model variant the change reaches.
   No match: write "no eval: <reason>" in the spec. The repo has no `evals`
   entry: the opening section of `../references/llm-evals.md` says how to
   find its eval job; do that before writing "no eval".

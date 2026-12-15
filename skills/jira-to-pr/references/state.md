@@ -17,6 +17,7 @@ last_task: <n> | none
 last_sha: <sha> | none
 pr: <url> | none
 restore: <list> | none   # local state to put back (swapped images, test data)
+snapshots: <list: path + restore command> | none   # data loss only
 open_questions: <list> | none
 ```
 

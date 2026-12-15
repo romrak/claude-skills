@@ -84,9 +84,17 @@ skip.
   such as an agent or a workspace), check whether it was there before you.
   Use your own ids for test data; never delete what you did not create.
   What you swap goes into `state.md` `restore` and the hand-off.
+  Before the first change that can touch a shared stack's data (an image
+  or stack swap, a recreated container), snapshot it
+  (`<config: defaults.local_stack.snapshot>`) unless `snapshots` is set, and
+  record it there: restoring takes minutes, rebuilding loses hand-made data.
 - **Long steps report progress unasked.** Before a step that takes more than
   ~15 minutes (an eval run, a full suite, a stack rebuild): say what runs,
   how many items, and the ETA; then report at each milestone.
+- **Independent long steps run in parallel.** The user waits on wall-clock
+  time, not on tokens. Builds, test suites and eval passes run side by side
+  unless they need the same data, one stack in different configs (image,
+  flags, provider) or one rate-limited resource such as a model API quota.
 - **New direct dependencies are checked and approved.** Before adding a
   package to a manifest (library, plugin, action, image), confirm in its
   registry that it exists, is the one you meant (name, publisher, repo link)

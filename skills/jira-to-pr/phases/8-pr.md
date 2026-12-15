@@ -12,7 +12,11 @@ Goal: a ready-for-review PR whose commits match the plan tasks.
    branch's changes. Confirm `git log origin/<default>..HEAD` shows no `fixup!`
    subjects, check each final message against the repo's commit rules, then
    re-run `5-verify.md` step 1 once, and steps 2 and 3 for suites whose area
-   the review fixes or the rebase touched. A rebase onto a newer default branch can leave the
+   the review fixes or the rebase touched. Evals: first re-run Selecting
+   step 4 of `../references/llm-evals.md` on what the default branch
+   changed (`git diff --name-only <old merge-base>..origin/<default>`), even
+   when the branch's own files did not change; a new variant pass re-runs
+   step 3. A rebase onto a newer default branch can leave the
    dependencies stale: re-run the repo's setup before the tests.
 2. Real size: `git diff --shortstat origin/<default>...HEAD -- . ':!<test
    paths>' ':!<generated paths>'` (the repo's own test and generated

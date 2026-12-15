@@ -68,6 +68,7 @@ defaults:
     repeats: 3
   local_stack:
     replace_service_image: "yes: tag the current image first, restore at hand-off"
+    snapshot: ""                     # e.g. a volume tar or a pg_dump, taken with the stack stopped
 
 # Demo recording (Phase 7). Leave skill empty to skip demos.
 demo:
@@ -131,6 +132,10 @@ repos:
         baseline: "same sets on a build of the merge-base"
         pass: "no worse than the baseline beyond its run-to-run noise"
         needs: "local stack with the branch's service; model API keys"
+        variants:                        # prompt or model variants picked per provider
+          - name: self-hosted model
+            when: ["src/prompts/self_hosted/**"]
+            run: "point the service at the model gateway, switch the provider"
     mutation: ""                         # optional, e.g. "mutmut run --paths-to-mutate <changed files>"
   example-org/web-app:
     path: ~/code/web-app
