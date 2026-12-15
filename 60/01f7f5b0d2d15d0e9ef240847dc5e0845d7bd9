@@ -1,23 +1,27 @@
-skills/jira-to-pr/SKILL.md
-  s_c7972bb0d3627a::t_eed2c1b89394af 87-92,96-100
-skills/jira-to-pr/references/llm-evals.md
-  s_c7972bb0d3627a::t_517ceb7cdbdc96 11-15,33-41
-  s_c3dbd446928459::t_c39d697d9ed6fe 16,20,52
-  s_1322bff0c075ed::t_6fe012b124d700 59
-  s_c7972bb0d3627a::t_61cd544da9fd3b 53-54
-skills/jira-to-pr/config.example.md
-  s_c7972bb0d3627a::t_a2225c28fee025 134-137
-skills/jira-to-pr/phases/8-pr.md
-  s_c3dbd446928459::t_713170c1c3ad33 15-16
 skills/jira-to-pr/phases/9-handoff.md
-  s_c3dbd446928459::t_69f4b3bdc463da 62-63
+  s_c3dbd446928459::t_69f4b3bdc463da 9-10,63-64
+skills/jira-to-pr/phases/8-pr.md
+  s_c3dbd446928459::t_713170c1c3ad33 15-18
+  s_c7972bb0d3627a::t_1510f6ff4e2084 19
+skills/jira-to-pr/references/llm-evals.md
+  s_c7972bb0d3627a::t_517ceb7cdbdc96 12-17,34-42
+  s_1322bff0c075ed::t_6fe012b124d700 60
+  s_c7972bb0d3627a::t_61cd544da9fd3b 55
+  s_c3dbd446928459::t_c39d697d9ed6fe 4-5,18-19,21,53-54
+skills/jira-to-pr/config.example.md
+  s_c7972bb0d3627a::t_a2225c28fee025 135-138
+  s_c7972bb0d3627a::t_40434aebeb23fd 71
+skills/jira-to-pr/SKILL.md
+  s_c7972bb0d3627a::t_eed2c1b89394af 87-90,94-97
+skills/jira-to-pr/phases/2-grill.md
+  s_c3dbd446928459::t_cc7add86f8c4e2 50-51
 skills/jira-to-pr/references/state.md
   s_c7972bb0d3627a::t_7ec10c01ca0f9c 20
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.8",
-  "base_commit_sha": "6eb10951cd524b846e3a4786862400e879ad1fee",
+  "base_commit_sha": "6001f7f5b0d2d15d0e9ef240847dc5e0845d7bd9",
   "prompts": {},
   "sessions": {
     "s_1322bff0c075ed": {
