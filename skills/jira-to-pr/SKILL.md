@@ -75,6 +75,11 @@ skip.
   used without asking and named where the user sees it (spec, plan, demo
   brief), so they can override it. Each question asked costs the user a
   context switch; a default they set once should never cost one again.
+- **A question carries what it decides.** Before asking the user to choose,
+  explain the code path or flow the choice touches, then list the options
+  with their trade-offs (a table), recommendation first. Write it in the
+  message, then ask a short question; never hide the content in a question
+  dialog or its previews.
 - **Log corrections when they happen.** The user corrects, narrows or
   overrides you: append one line to `$NOTES/retro.md` now (what you did,
   what they said). Context gets compacted, and end-of-run recall loses

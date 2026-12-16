@@ -52,8 +52,9 @@ comments, CI). It costs a few minutes; skip it only when the user says so.
 5. **Leak check**: the skill folder may be public. Names of the user's
    organization, internal tools, tickets and repos go only into `config.md`
    (git-ignored). Scan the drafted generic text for them before showing it.
-6. **Gate**: show the top 3 with one line each and ask "apply these / see
-   all / skip"; the user picks per item. Apply the picked
+6. **Gate**: list every drafted change in the message, each with what it is
+   (kind, file), why it is there (the run event) and what you suggest (the
+   exact text). Then ask which to apply; the user picks per item. Apply the picked
    ones in the skill's own folder (`cd -P` on the skill path resolves a
    symlinked install). If that folder is a git repo: one commit for the
    retro, and the push is its own gated step.
