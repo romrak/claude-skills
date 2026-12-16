@@ -1,0 +1,14 @@
+skills/jira-to-pr/phases/2-grill.md
+  h_2f2d7751dc1bb5 27-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f7c96e4b9a958d12e10ae4a7aaa6bfe57cb0713b",
+  "prompts": {},
+  "humans": {
+    "h_2f2d7751dc1bb5": {
+      "author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
