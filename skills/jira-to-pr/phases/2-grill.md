@@ -24,6 +24,9 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   egress, performance limits, and **rollout**: how it reaches production
   (flag, staged or canary rollout), what proves it healthy there, and how to
   roll back.
+  A Q's stated consequences ("X must change too") are checked in the code
+  before it is asked, and each affected component is named by its path, not
+  a generic word ("backend", "client") that can mean another repo.
   A decision whose outcome depends on model behavior (what an LLM is told,
   or what it is given to read) gets "measure A vs B" as the recommended
   answer, with the eval cases named, not a recommendation from reasoning
