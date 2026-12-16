@@ -55,7 +55,8 @@ ask the user once how to run it locally and suggest the config entry. None:
    it in `restore`; switch back afterwards and drop it from `restore`.
 3. **Baseline and branch**: run the chosen sets on the default branch
    (`baseline`: usually an image built from the merge-base) and on the branch,
-   same data, same repeats.
+   same data, same repeats. Run the repo's setup, code generation included,
+   in the baseline worktree before building its images.
 4. **Judge**: first read a sample of the actual outputs (at least one per
    case and pass) against the ground truth. A judge that passes a
    known-wrong answer is not evidence: score those cases by hand or with a
