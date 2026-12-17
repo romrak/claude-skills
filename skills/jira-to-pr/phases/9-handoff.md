@@ -3,7 +3,7 @@
 Goal: the user knows what shipped, what was skipped, and what is left.
 
 1. Show: PR link, acceptance criteria table with evidence (`OBS-n`,
-   `EVAL-n` and `DEMO` included), real vs estimated size, skipped tools,
+   `EVAL-n` and `DEMO` included; `DEMO`: the video, the PR-artifact name or the body's Demo section), real vs estimated size, skipped tools,
    suites not run locally, `claim: manual` if Jira was pasted, follow-ups
    list, and local state to restore (a service image swapped for the demo or
    evals, test data created on the local stack), and `snapshots` with their
@@ -40,8 +40,8 @@ The user asks you to address comments (in this session, or on resume):
    the post-merge suites for the old value.
 4. One gate: the push command (autosquash per `8-pr.md` step 1, then
    "Pushing again later") and each reply's exact text. Replies answer in the thread where
-   the comment was posted. The fix changed what the demo shows: re-record it
-   (`7-demo.md` step 8).
+   the comment was posted. The fix changed what the demo shows: re-record or
+   re-publish it (`7-demo.md` step 8, "No video").
 5. After the push, read the PR's checks once they finish (see "Failing CI").
    Suites recorded "not run locally" (evals included): their CI result is
    the only evidence; report it.

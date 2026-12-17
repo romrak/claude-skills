@@ -3,8 +3,19 @@
 Goal: a short video that shows reviewers the change working, recorded on the
 reviewed code.
 
-Runs when the spec has `DEMO`. The spec says "no demo: <reason>" (written in
-Phase 2): go to Phase 8.
+Runs when the spec has `DEMO`. `DEMO (no video)`: follow "No video" below
+instead of steps 1-8. "No demo: <reason>" (written in Phase 2): go to Phase 8.
+
+**No video** (`DEMO (no video)` in the spec): write the demo as one Markdown
+page in `$NOTES/demo/demo.md`: the request, baseline vs branch excerpts of the
+same input, and the eval table. After the PR opens, publish it as a pull
+request artifact: `gh pr-artifact publish <PR URL> --name <KEY>-demo
+--body-file "$NOTES/demo/demo.md"` (extension `github/gh-pr-artifact`; the user
+enables the Pull Request Artifacts preview on their account first). The command
+is part of the PR gate (`8-pr.md` step 5). Not available: put the page under a
+"Demo" heading in the PR body instead. Either way, show the page and wait for
+the user's ok or corrections (as step 7) before Phase 8. When later numbers change what it shows,
+re-publish under the same name, in the push gate.
 
 1. **Brief, from config, not questions**: skill `<config: demo.skill>`,
    theme `<config: demo.theme>`, length `<config: demo.length>`, app URL
@@ -33,5 +44,3 @@ Phase 2): go to Phase 8.
    that pushes the change.
 
 The video goes into the PR by hand (`8-pr.md` step 3): the user attaches it.
-
-`state.md`: `phase: 7`.

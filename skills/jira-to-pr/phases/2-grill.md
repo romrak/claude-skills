@@ -59,6 +59,8 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   calls, LLM output; flag-gated or backend-only included) and
   `<config: demo.skill>` is not empty: an acceptance criterion `DEMO` names what the demo
   shows, in 2-4 scenes, baseline vs branch on the same data, flag on.
+  Nothing visible to show in a UI (backend-only, LLM output): `DEMO (no video):
+  <reason>`, and the demo is a Markdown page (`7-demo.md`, "No video").
   "No demo: <reason>" only when nothing behaves differently.
 - Bug: the agreed root cause and repro steps.
 - **At most 3 rounds.** Questions still open after round 3 go into the spec

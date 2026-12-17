@@ -27,10 +27,13 @@ const PHASES: [string, string, string][] = [
 ]
 type Loop = { from: number; to: number; label: string; lane: number; side: number; isEscape?: boolean }
 
+/** Phases 4-6 repeat as one unit (implement, verify, review; at most three review rounds): drawn as one box. */
+const BUILD_LOOP = { first: 4, last: 6, label: 'build loop · ≤3 rounds' }
+const inBuildLoop = (done: number) => done >= BUILD_LOOP.first && done <= BUILD_LOOP.last
+
 // The workflow's loops: a phase that repeats, or sends the work back to an earlier one.
 const LOOPS: Loop[] = [
   { from: 4, to: 4, label: 'per task', lane: 0, side: 1 },
-  { from: 6, to: 5, label: '≤3 rounds', lane: 0, side: 1 },
   { from: 9, to: 5, label: 'PR comments', lane: 1, side: -1 },
   { from: 6, to: 2, label: 'spec wrong', lane: 2, side: -1, isEscape: true },
 ]
@@ -140,6 +143,15 @@ function bandSvg(done: number, waiting = false): string {
   </defs>`)
   out.push(`<rect x="0" y="0" width="${BAND_W}" height="${BAND_H}" rx="16" fill="url(#bbg)"/>`)
 
+  const isInLoop = !isComplete && inBuildLoop(done)
+  const boxX = x(BUILD_LOOP.first) - 46
+  const boxW = x(BUILD_LOOP.last) - x(BUILD_LOOP.first) + 92
+  const boxColor = isInLoop ? amber : loopGrey
+  const boxFill = isInLoop ? (waiting ? '#18213a' : '#2a2218') : '#171c2b'
+  out.push(
+    `<rect x="${boxX}" y="30" width="${boxW}" height="${BAND_H - 36}" rx="14" fill="${boxFill}" fill-opacity="${isInLoop ? 0.55 : 0.6}" stroke="${boxColor}" stroke-width="${isInLoop ? 2 : 1.2}" stroke-opacity="${isInLoop ? 0.9 : 0.5}"${isInLoop ? ' filter="url(#bglow)"' : ''}/>`,
+    `<text x="${boxX + boxW / 2}" y="${BAND_H - 12}" text-anchor="middle" ${font} font-size="10.5" font-weight="${isInLoop ? 700 : 600}" fill="${boxColor}">${esc(BUILD_LOOP.label)}</text>`,
+  )
   out.push(`<line x1="${x(0)}" y1="${sy}" x2="${x(PHASES.length - 1)}" y2="${sy}" stroke="${dim}" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`)
   const solidTo = isComplete ? current : Math.max(0, current - 1)
   if (solidTo > 0) {
@@ -302,7 +314,7 @@ export const register: Register = on => {
     const label =
       done >= PHASES.length
         ? 'workflow complete'
-        : `phase ${done} · ${PHASES[done]?.[0] ?? ''}${gate ? ` · waiting for you: ${gate}` : ''}`
+        : `phase ${done} · ${inBuildLoop(done) ? 'build loop › ' : ''}${PHASES[done]?.[0] ?? ''}${gate ? ` · waiting for you: ${gate}` : ''}`
     const width = Math.max(420, Math.min(1400, (e.props.bodyColumns ?? 110) * 8))
     return (
       <Box flexDirection="column">

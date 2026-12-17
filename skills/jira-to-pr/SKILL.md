@@ -31,6 +31,8 @@ phase file.
      `gh` CLI signed in, and `coderabbit` when `<config: coderabbit>` is on.
    Missing: name each with its install line from the README and stop.
    Optional, skipped and named in the hand-off: `<config: frontend.skills>`,
+   `gh pr-artifact` (extension `github/gh-pr-artifact` plus the user's Pull
+   Request Artifacts preview),
    CodeRabbit (missing or signed out). Jira unreachable has its own fallback
    (`phases/0-intake.md` step 1).
 3. `$NOTES/state.md` exists for this ticket: follow `references/resume.md`
