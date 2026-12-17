@@ -93,6 +93,11 @@ skip.
   or stack swap, a recreated container), snapshot it
   (`<config: defaults.local_stack.snapshot>`) unless `snapshots` is set, and
   record it there: restoring takes minutes, rebuilding loses hand-made data.
+  Before a swap, check that no other live session uses the stack (its
+  container restarts in the last hour, the session list). If one does, ask
+  whose turn it is. Swap with an override that names your own image tag;
+  never retag a shared tag such as `latest`. Start a second stack only when
+  free memory exceeds the running stack's footprint.
 - **Long steps report progress unasked.** Before a step that takes more than
   ~15 minutes (an eval run, a full suite, a stack rebuild): say what runs,
   how many items, and the ETA; then report at each milestone.

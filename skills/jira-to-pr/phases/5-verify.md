@@ -16,8 +16,11 @@ branch.
    deploy pipelines), list their test suites and how to run them locally,
    and ask which to use (then suggest adding them to config). For each suite
    whose `when` matches the changed files:
-   - Run the part that covers this change (the test files, markers or tags
-     for the touched area), not the whole suite, unless it is quick.
+   - Run it the way the release pipeline does: its own runner script, its
+     test selection for the changed area's suite, its rerun policy and its
+     model or provider. A hand-picked subset is not evidence. Narrow only by
+     the pipeline's own selector (marker or folder), and name it in the
+     hand-off.
    - Its `needs` (a local stack, data sources, credentials) not met: offer
      its setup command; declined or impossible: skip it and record "not run
      locally: <suite>, <reason>" for the hand-off and the PR body.
