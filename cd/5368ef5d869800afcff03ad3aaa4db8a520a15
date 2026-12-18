@@ -1,29 +1,29 @@
-skills/jira-to-pr/SKILL.md
-  s_be0c3f3b58cd39::t_aae55f5789d34a 38-41,98-103,111-112
-skills/jira-to-pr/phases/10-retro.md
-  s_c3dbd446928459::t_e00d0630f9d1d8 68-73
-  s_be0c3f3b58cd39::t_6516c117a2746a 32-39
-skills/jira-to-pr/phases/2-grill.md
-  s_be0c3f3b58cd39::t_cd88af112213a8 62-65
-mods/jira-to-pr-progress/README.md
-  s_be0c3f3b58cd39::t_8e5f6621caa2e0 20-21
-skills/jira-to-pr/config.example.md
-  s_be0c3f3b58cd39::t_26b887ef9696de 72,113-115,122-123
-mods/jira-to-pr-progress/hooks/register.tsx
-  s_be0c3f3b58cd39::t_d36a706c3f5b98 235,257,313,318
-skills/jira-to-pr/references/llm-evals.md
-  s_be0c3f3b58cd39::t_0c6f026bf8a79e 60-66
 skills/jira-to-pr/references/state.md
   s_be0c3f3b58cd39::t_ceececb88c8805 23,31
-skills/jira-to-pr/phases/7-demo.md
-  s_be0c3f3b58cd39::t_98598f06052490 10-14,16
+skills/jira-to-pr/phases/10-retro.md
+  s_be0c3f3b58cd39::t_6516c117a2746a 32-39
+  s_c3dbd446928459::t_e00d0630f9d1d8 68-74
+skills/jira-to-pr/references/llm-evals.md
+  s_be0c3f3b58cd39::t_0c6f026bf8a79e 60-66
+mods/jira-to-pr-progress/README.md
+  s_be0c3f3b58cd39::t_8e5f6621caa2e0 20-21
+mods/jira-to-pr-progress/hooks/register.tsx
+  s_be0c3f3b58cd39::t_d36a706c3f5b98 235,257,313,318
+skills/jira-to-pr/phases/2-grill.md
+  s_be0c3f3b58cd39::t_cd88af112213a8 62-65
+skills/jira-to-pr/config.example.md
+  s_be0c3f3b58cd39::t_26b887ef9696de 72,113-118,125-126
 skills/jira-to-pr/phases/5-verify.md
   s_be0c3f3b58cd39::t_311f161a083c62 19-21
+skills/jira-to-pr/phases/7-demo.md
+  s_be0c3f3b58cd39::t_98598f06052490 10-14,16
+skills/jira-to-pr/SKILL.md
+  s_be0c3f3b58cd39::t_aae55f5789d34a 38-41,98-103,111-112
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.8",
-  "base_commit_sha": "0cdc955f5fe3da59b72476f9ddbde0c7fb415cd2",
+  "base_commit_sha": "cd5368ef5d869800afcff03ad3aaa4db8a520a15",
   "prompts": {},
   "sessions": {
     "s_be0c3f3b58cd39": {
