@@ -1,0 +1,78 @@
+skills/jira-to-pr/references/resume.md
+  s_c3dbd446928459::t_e30288daabc819 7
+  s_be0c3f3b58cd39::t_466b1b8e02b81f 8
+skills/jira-to-pr/phases/2-grill.md
+  s_be0c3f3b58cd39::t_cd88af112213a8 62-65
+  s_c3dbd446928459::t_cc7add86f8c4e2 60
+mods/jira-to-pr-progress/README.md
+  s_be0c3f3b58cd39::t_8e5f6621caa2e0 20-21
+skills/jira-to-pr/SKILL.md
+  s_c3dbd446928459::t_211d2d28a216fd 28-29,56
+  s_be0c3f3b58cd39::t_aae55f5789d34a 39-42,115-116
+  s_d5ba07869d5045::t_7d5ab2a813016d 100-103
+  s_be0c3f3b58cd39::t_95f152c54861a5 104-110
+skills/jira-to-pr/phases/5-verify.md
+  s_d5ba07869d5045::t_fa31c898bc1d5d 21-23
+  s_be0c3f3b58cd39::t_03962ab416e428 24-25
+skills/jira-to-pr/phases/7-demo.md
+  s_c3dbd446928459::t_fc40c182fbc3e7 3-4,35
+  s_1733b31316b15d::t_fd038f87e53aa4 6-7
+  s_be0c3f3b58cd39::t_98598f06052490 10-14,16-17
+README.md
+  s_c3dbd446928459::t_4a173b0b0b294c 25-27
+skills/jira-to-pr/config.example.md
+  s_be0c3f3b58cd39::t_26b887ef9696de 73,113-118,126-127
+  s_be0c3f3b58cd39::t_5e05ceb38168a9 20
+skills/jira-to-pr/references/state.md
+  s_be0c3f3b58cd39::t_ceececb88c8805 23,31
+mods/jira-to-pr-progress/hooks/register.tsx
+  s_be0c3f3b58cd39::t_d36a706c3f5b98 235,257,313,318
+skills/jira-to-pr/phases/9-handoff.md
+  s_c3dbd446928459::t_69f4b3bdc463da 63-65
+skills/jira-to-pr/phases/10-retro.md
+  s_be0c3f3b58cd39::t_6516c117a2746a 32-39
+  s_c3dbd446928459::t_dd7d056bb39db5 54
+  s_c3dbd446928459::t_e00d0630f9d1d8 30,68-74
+skills/jira-to-pr/references/llm-evals.md
+  s_be0c3f3b58cd39::t_69d586930a5592 41-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35b7f3da01b27ee674bf7166c8f0c6f91061c17d",
+  "prompts": {},
+  "sessions": {
+    "s_1733b31316b15d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "29292636-e012-4a90-84f6-6cb9143547fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    },
+    "s_be0c3f3b58cd39": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c82220f4-69eb-4ba9-9d37-57828f397a76",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    },
+    "s_c3dbd446928459": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd2083e1-d662-43ff-aa6c-dc76a96a7f98",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    },
+    "s_d5ba07869d5045": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0682a81a-5e47-4a7b-99d0-e478bc01a359",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
