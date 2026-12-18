@@ -20,6 +20,7 @@ pr: <url> | none
 restore: <list> | none   # local state to put back (swapped images, test data)
 snapshots: <list: path + restore command> | none   # data loss only
 open_questions: <list> | none
+progress: none | <step> <done>/<total>, ETA <hh:mm>   # a long step while it runs
 gate: none | <what the user must answer>   # set before every question to the user (gates, triage, scope), none once answered
 ```
 
@@ -27,7 +28,7 @@ gate: none | <what the user must answer>   # set before every question to the us
 the previous number. Going back (spec wrong to Phase 2, PR comments to Phase 5): set `phase`
 to the target phase minus one, so it names what is finished again. A question without `gate` set does not show as waiting in the progress band.
 
-`phase`, `pr`, `jira_url` and `gate` are also read by the optional progress band
+`phase`, `pr`, `jira_url`, `gate` and `progress` are also read by the optional progress band
 (`mods/jira-to-pr-progress` in the skill's repository): keep their format.
 
 Other files in `$NOTES`: `spec.md`, `plan.md`, `evals.md` (eval results),

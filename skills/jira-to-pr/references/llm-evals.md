@@ -38,6 +38,13 @@ ask the user once how to run it locally and suggest the config entry. None:
    question for the grill round (found later: stop and ask the user), not
    only an extra pass. No `variants` entry for one: ask once how to run it
    locally and suggest the entry.
+4a. A change that edits prompt text: freeze its target and regression cases
+   now, before Phase 4, with a code-checked grader per property where one
+   fits. The spec's `EVAL-n` names the arms, each changing one variable:
+   first the data or code change with the old prompt, then the smallest
+   rule, worded positively with its reason; further variants only for a
+   failure you labeled. A rule states only what the model's input proves.
+   Phase 5 runs every arm and records it in `evals.md`.
 5. Each chosen set, with its passes (context, variants), becomes `EVAL-n` in
    the spec. Answers from
    `<config: defaults>` (dataset source, context, repeats) are not asked.

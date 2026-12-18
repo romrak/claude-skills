@@ -232,7 +232,7 @@ function bandSvg(done: number, waiting = false): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${BAND_W}" height="${BAND_H}" viewBox="0 0 ${BAND_W} ${BAND_H}">${out.join('')}</svg>`
 }
 
-type View = { key: string; done: number; gate: string | null; pr: string | null; jira: string | null; mtimeMs: number }
+type View = { key: string; done: number; gate: string | null; progress: string | null; pr: string | null; jira: string | null; mtimeMs: number }
 
 // What the band draws, worked out on the clock so a redraw reads no file.
 let view: View | null = null
@@ -254,6 +254,7 @@ async function refresh($: any): Promise<void> {
     key: ticket.key,
     done: finished(state),
     gate: state.gate && state.gate !== 'none' ? state.gate : null,
+    progress: state.progress && state.progress !== 'none' ? state.progress : null,
     pr: (state.pr ?? '').match(/https?:\/\/\S+/)?.[0] ?? null,
     jira: await jiraLink($, ticket, state),
     mtimeMs: ticket.mtimeMs,
@@ -309,12 +310,12 @@ export const register: Register = on => {
     await read($, seen)
     if (!view) await refresh($)
     if (!view) return next(e)
-    const { key, done, gate, pr, jira } = view
+    const { key, done, gate, progress, pr, jira } = view
     const { Box, Text, Link, Svg } = $.ui.resolve(e) as any
     const label =
       done >= PHASES.length
         ? 'workflow complete'
-        : `phase ${done} · ${inBuildLoop(done) ? 'build loop › ' : ''}${PHASES[done]?.[0] ?? ''}${gate ? ` · waiting for you: ${gate}` : ''}`
+        : `phase ${done} · ${inBuildLoop(done) ? 'build loop › ' : ''}${PHASES[done]?.[0] ?? ''}${progress ? ` · ${progress}` : ''}${gate ? ` · waiting for you: ${gate}` : ''}`
     const width = Math.max(420, Math.min(1400, (e.props.bodyColumns ?? 110) * 8))
     return (
       <Box flexDirection="column">

@@ -57,10 +57,12 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   find its eval job; do that before writing "no eval".
 - **Demo**: the change behaves differently for anyone (UI, an API a person
   calls, LLM output; flag-gated or backend-only included) and
-  `<config: demo.skill>` is not empty: an acceptance criterion `DEMO` names what the demo
+  a demo is possible (the video form needs `<config: demo.skill>`): an acceptance criterion `DEMO` names what the demo
   shows, in 2-4 scenes, baseline vs branch on the same data, flag on.
-  Nothing visible to show in a UI (backend-only, LLM output): `DEMO (no video):
-  <reason>`, and the demo is a Markdown page (`7-demo.md`, "No video").
+  Output that a UI shows (a chat answer, a panel, generated text) counts as
+  visible. The user picks the form, a video or a page of screenshots
+  (`DEMO (no video)`, `7-demo.md` "No video"); a change no UI shows gets the
+  page with payload excerpts in place of screenshots.
   "No demo: <reason>" only when nothing behaves differently.
 - Bug: the agreed root cause and repro steps.
 - **At most 3 rounds.** Questions still open after round 3 go into the spec

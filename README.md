@@ -22,8 +22,9 @@ Takes one Jira ticket to one reviewed pull request:
 - **Phase 6, local review loop** before any push: `code-review` for bugs and
   a structure reviewer, each in a subagent, plus the CodeRabbit CLI if you
   use it.
-- **Phase 7, demo**: a short captioned video of the change, recorded with
-  the demo skill you configure, when the change is visible to a user.
+- **Phase 7, demo**: a short captioned video of the change (recorded with
+  the demo skill you configure) or a page of screenshots, when the change
+  is visible to a user.
 - **Phase 8, pull request** from the repo's template, ready for review, with
   a rollout and verification plan.
 - **Phase 9, hand-off**: moves the ticket to review (with your yes); then

@@ -18,9 +18,11 @@ branch.
    whose `when` matches the changed files:
    - Run it the way the release pipeline does: its own runner script, its
      test selection for the changed area's suite, its rerun policy and its
-     model or provider. A hand-picked subset is not evidence. Narrow only by
-     the pipeline's own selector (marker or folder), and name it in the
-     hand-off.
+     model or provider. A hand-picked subset is not evidence. Estimate first
+     (selected count × the mean duration of a few sampled tests); over ~1
+     hour, propose the subset the pipeline's own selector (marker or folder)
+     gives for the area the diff reaches, start after the user picks, and
+     name it in the hand-off.
    - Its `needs` (a local stack, data sources, credentials) not met: offer
      its setup command; declined or impossible: skip it and record "not run
      locally: <suite>, <reason>" for the hand-off and the PR body.

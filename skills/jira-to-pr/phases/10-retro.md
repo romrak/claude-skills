@@ -27,8 +27,16 @@ comments, CI). It costs a few minutes; skip it only when the user says so.
    |---|---|
    | A value specific to the user, org or repo (a theme, a dataset source, a command) | `config.md` (`defaults`, or the repo entry) |
    | A workflow gap that any user would hit | the phase file it belongs in, or `SKILL.md` if it is a rule for every phase |
-   | A fact about a tool or codebase, not about this workflow | the user's memory, not the skill |
+   | A fact about a tool or codebase, not about this workflow | step 2a (knowledge), not the skill |
    | A one-off | dropped |
+2a. **Knowledge**: every fact that cost time in this run (a tool's path or
+   flag, a command that works, a service quirk) goes, without a gate, where
+   the next run reads it when it needs it: the repo's `knowledge` list in
+   `config.md` for one repo, the top-level `knowledge` list for facts across
+   repos (which repo holds what, where a tool lives); the user's memory for
+   this machine. A fact
+   every contributor needs: propose a change to the repo's own docs as a
+   follow-up. List what you saved in the gate message.
 3. **Generalize** each workflow item before drafting. An incident is
    evidence, not the change: ask which part of the workflow let it happen,
    and propose at that level. Every proposal is one of:
@@ -43,7 +51,7 @@ comments, CI). It costs a few minutes; skip it only when the user says so.
    config value, limit, error code or tool quirk. Test each draft: would it
    help on a ticket in a different domain, repo and language? No: lift it to
    the step or rule it is an example of; that already exists: drop the
-   item (or keep the fact in memory, if it is one).
+   item (or save the fact per step 2a, if it is one).
 4. **Draft** at most 7 changes, ranked by how much they would have saved in
    this run. Each: its kind (missing step, better step, general rule), the
    file, the exact new or changed text, and the run event that motivates it.
@@ -57,7 +65,13 @@ comments, CI). It costs a few minutes; skip it only when the user says so.
    exact text). Then ask which to apply; the user picks per item. Apply the picked
    ones in the skill's own folder (`cd -P` on the skill path resolves a
    symlinked install). If that folder is a git repo: one commit for the
-   retro, and the push is its own gated step.
+   retro. Before the push gate, review that commit like code, each reviewer
+   in its own subagent: a skill review of every changed skill file
+   (`<config: retro.skill_review>`; empty: a general-purpose subagent review
+   of the changed files against this skill's own rules), and
+   `code-review` when it changed code (a mod, a hook, a script). Fix
+   blocking findings into the commit; the push gate lists what each review
+   found. The push is its own gated step.
 7. Append the list, with what was picked, to `$NOTES/retro.md`, so a later
    retro sees what was already proposed and declined.
 

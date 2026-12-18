@@ -60,7 +60,9 @@ the failed jobs and say why. A real failure is fixed like a review comment.
   PR's Rollout & verification signals (dashboards, logs, error rates) and
   report healthy or not. A regression means the rollback plan, not a quick
   patch. Automated canary analysis belongs to CI and deploy tooling.
-- Offer to delete the `snapshots` of shared data, and to remove the worktree
+- Offer to delete what the run made for the local stack (images and data
+  volumes named with `<key>`, listed in `restore`) and the `snapshots` of
+  shared data, and to remove the worktree
   and branch (`git worktree remove <path>`,
   `git branch -D <branch>`: `-D` because a squash-merged branch never counts
   as merged); keep `$NOTES` as the record of decisions.

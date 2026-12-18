@@ -25,7 +25,8 @@ phase file.
    written to Jira:
    - Skills: `grilling`, `domain-modeling`, `superpowers:writing-plans`,
      `code-review`, `<config: reviewer.skill>` (by its file at
-     `<config: reviewer.path>` when set), and `<config: demo.skill>` when set.
+     `<config: reviewer.path>` when set), `<config: demo.skill>` and
+     `<config: retro.skill_review>` when set.
    - Tools: the Atlassian MCP tools (`getJiraIssue`, `atlassianUserInfo`,
      `editJiraIssue`, `transitionJiraIssue` and its transitions lookup), the
      `gh` CLI signed in, and `coderabbit` when `<config: coderabbit>` is on.
@@ -35,7 +36,10 @@ phase file.
    Request Artifacts preview),
    CodeRabbit (missing or signed out). Jira unreachable has its own fallback
    (`phases/0-intake.md` step 1).
-3. `$NOTES/state.md` exists for this ticket: follow `references/resume.md`
+3. Read `<config: knowledge>` (facts across repos: what lives where) now, and
+   `<config: repos.<owner>/<name>.knowledge>` once the repo is known (Phase 0
+   step 2, or `state.md` on resume): facts earlier runs paid for.
+4. `$NOTES/state.md` exists for this ticket: follow `references/resume.md`
    instead of starting at Phase 0.
 
 ## Workflow
@@ -49,7 +53,7 @@ phase file.
 | 4 | Implement, TDD, one commit per task | (none) | `phases/4-implement.md` |
 | 5 | Local verification: CI chain, post-merge suites, **LLM evals** | (none) | `phases/5-verify.md` |
 | 6 | Local review loop | clean round | `phases/6-review.md` |
-| 7 | Demo | user reviews the video | `phases/7-demo.md` |
+| 7 | Demo | user reviews the demo | `phases/7-demo.md` |
 | 8 | Open the PR | title, body, push, create | `phases/8-pr.md` |
 | 9 | Hand-off; review comments; after merge | Jira move + comment | `phases/9-handoff.md` |
 | 10 | Retrospective: improve this skill | picked changes | `phases/10-retro.md` |
@@ -91,18 +95,25 @@ skip.
   such as an agent or a workspace), check whether it was there before you.
   Use your own ids for test data; never delete what you did not create.
   What you swap goes into `state.md` `restore` and the hand-off.
-  Before the first change that can touch a shared stack's data (an image
-  or stack swap, a recreated container), snapshot it
-  (`<config: defaults.local_stack.snapshot>`) unless `snapshots` is set, and
-  record it there: restoring takes minutes, rebuilding loses hand-made data.
   Before a swap, check that no other live session uses the stack (its
   container restarts in the last hour, the session list). If one does, ask
-  whose turn it is. Swap with an override that names your own image tag;
+  whose turn it is. Before the first change that can touch a shared stack's
+  data (an image or stack swap, a recreated container), give the run its own
+  copy of the stack's data volumes, taken with the stack stopped
+  (`<config: defaults.local_stack.ticket_volume>`; empty: the same steps on
+  the stack's compose volumes), and point the stack at it with your
+  override. Migrations and test data then land in the copy: restore is
+  turning the override off. Cannot copy the volumes: snapshot instead
+  (`<config: defaults.local_stack.snapshot>`) and record it in `snapshots`.
+  Everything the run makes for the stack (images, data volumes) carries the
+  ticket key, is listed in `restore`, and is deleted at cleanup after merge.
+  Swap with an override that names your own image tag;
   never retag a shared tag such as `latest`. Start a second stack only when
   free memory exceeds the running stack's footprint.
 - **Long steps report progress unasked.** Before a step that takes more than
   ~15 minutes (an eval run, a full suite, a stack rebuild): say what runs,
-  how many items, and the ETA; then report at each milestone.
+  how many items, and the ETA; then report at each milestone. Keep
+  `state.md` `progress` current while it runs, and `none` after.
 - **Independent long steps run in parallel.** The user waits on wall-clock
   time, not on tokens. Builds, test suites and eval passes run side by side
   unless they need the same data, one stack in different configs (image,

@@ -15,10 +15,11 @@ hides the band, and the band's own `[-]` collapses it.
 
 The Jira link is the run's `jira_url` in `state.md`, else the first
 `…atlassian.net/browse/` link in the run's own notes; without one, only the PR
-link shows. While `gate` in `state.md` names a question, the current phase
-(and the build-loop box) turns blue and the text line reads "waiting for you:
-<gate>". The drawing needs the Claude Code desktop app; the terminal shows the
-text line alone.
+link shows. While `gate` in `state.md` names a question, the current phase (and
+the build-loop box) turns blue and the text line reads "waiting for you:
+<gate>". While a long step runs, its `progress` line from `state.md` (for
+example "evals 12/37, ETA 18:40") follows the phase name. The drawing needs the
+Claude Code desktop app; the terminal shows the text line alone.
 
 ## Install
 

@@ -1,16 +1,20 @@
 # Phase 7: demo
 
-Goal: a short video that shows reviewers the change working, recorded on the
-reviewed code.
+Goal: a short video or screenshot page that shows reviewers the change
+working, on the reviewed code.
 
-Runs when the spec has `DEMO`. `DEMO (no video)`: follow "No video" below
-instead of steps 1-8. "No demo: <reason>" (written in Phase 2): go to Phase 8.
+Runs when the spec has `DEMO`. `DEMO (no video)`: steps 2, 3 and 5 apply;
+follow "No video" below instead of steps 1, 4 and 6-8. "No demo: <reason>" (written in Phase 2): go to Phase 8.
 
 **No video** (`DEMO (no video)` in the spec): write the demo as one Markdown
-page in `$NOTES/demo/demo.md`: the request, baseline vs branch excerpts of the
-same input, and the eval table. After the PR opens, publish it as a pull
+page in `$NOTES/demo/demo.md` that shows the flow, not test results: the
+setup (stack, data, the object's configuration), how the change is triggered,
+and the output before and after on the same input, as screenshots of the app
+in `<config: demo.theme>` (payload excerpts where no UI shows it). Eval
+tables belong in the PR body. After the PR opens, publish it as a pull
 request artifact: `gh pr-artifact publish <PR URL> --name <KEY>-demo
---body-file "$NOTES/demo/demo.md"` (extension `github/gh-pr-artifact`; the user
+--body-file "$NOTES/demo/demo.md" --attach <screenshot>#<alt>` with one
+`--attach` per screenshot, each referenced in `demo.md` by its file name (extension `github/gh-pr-artifact`; the user
 enables the Pull Request Artifacts preview on their account first). The command
 is part of the PR gate (`8-pr.md` step 5). Not available: put the page under a
 "Demo" heading in the PR body instead. Either way, show the page and wait for
@@ -28,7 +32,7 @@ re-publish under the same name, in the push gate.
    delete-then-create an id that may already exist: it exists and is not
    yours, pick another id.
 4. **Nothing in the UI shows the change** (a new API field, a backend-only
-   option): build a throwaway page in `$NOTES/demo/`, never in the repo,
+   option) and the user picked a video: build a throwaway page in `$NOTES/demo/`, never in the repo,
    with a small local proxy that adds the auth header, so no token appears
    on screen. Use buttons, not native `<select>`: recorders cannot drive
    native dropdowns. Cap tall panels so zoomed scenes stay readable.

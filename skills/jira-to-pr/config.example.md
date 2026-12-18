@@ -17,6 +17,7 @@ is git-ignored, so your organization's names stay local.
 | `<default>` | The repo's default branch (`main`, `master`) |
 | `<set>`, `<out>` | Filled in by the skill: an eval set, its result file |
 | `<repeats>` | `defaults.evals.repeats` |
+| `<volume>` | Filled in by the skill: a data volume of the local stack |
 
 ## Settings
 
@@ -69,6 +70,7 @@ defaults:
   local_stack:
     replace_service_image: "yes: tag the current image first, restore at hand-off"
     snapshot: ""                     # e.g. a volume tar or a pg_dump, taken with the stack stopped
+    ticket_volume: ""                # e.g. "stop the stack, copy each data volume to <volume>-<key>, point the stack at the copies with an override; cleanup: override off, delete the copies"
 
 # Demo recording (Phase 7). Leave skill empty to skip demos.
 demo:
@@ -108,6 +110,12 @@ pr_template: |
   1. <The choice, stated as a claim.>
      <Why, and what it costs.>
 
+knowledge:                               # facts across repos: what lives where (Phase 10 adds them)
+  - "<repo or tool: what it holds, where to find it>"
+
+retro:
+  skill_review: ""                      # skill that reviews changed skill files before a retro push
+
 # Per repository. Key = <owner>/<name>.
 repos:
   example-org/backend:
@@ -115,6 +123,8 @@ repos:
     ci: make build && make test          # the full CI chain, not a subset
     commit: "Conventional Commits"
     setup: make dev                      # run once in a new worktree and after a rebase
+    knowledge:                           # facts earlier runs paid for (Phase 10 adds them)
+      - "<tool path, working command or quirk, one line each>"
     # Suites CI runs only after merge, nightly or at deploy. Run locally in
     # Phase 5 when `when` matches the changed files.
     extra_tests:

@@ -4,7 +4,8 @@ Read this when `$NOTES/state.md` already exists: the ticket was started in an
 earlier session. Read `state.md` (keys: `references/state.md`), `spec.md`
 and `plan.md` first; a new session has no other context. A `state.md` from
 before the demo phase existed numbers the phases 0-8: its `7` is today's 8
-(PR open) and its `done` is today's 9 (handed off, not merged).
+(PR open) and its `done` is today's 9 (handed off, not merged). Set
+`progress: none`, and re-estimate a long step before restarting it.
 
 `restore` is not `none`: first tell the user what is still swapped or seeded
 on the local stack, and how to put it back.
