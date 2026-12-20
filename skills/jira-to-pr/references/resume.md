@@ -7,6 +7,9 @@ before the demo phase existed numbers the phases 0-8: its `7` is today's 8
 (PR open) and its `done` is today's 9 (handed off, not merged). Set
 `progress: none`, and re-estimate a long step before restarting it.
 
+Name the session after the ticket (Phase 1 "Start work" step 3), whatever
+`worktree` is.
+
 `worktree` is set and exists: enter it first (Phase 1 step 2, "Enter the
 worktree"), so every path below, review fixes included, runs there.
 

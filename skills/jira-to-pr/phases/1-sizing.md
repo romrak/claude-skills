@@ -54,7 +54,9 @@ Outcome, told to the user in one line with the signals that fired:
    - **Leave the worktree** before removing it, if the session is in it:
      `ExitWorktree` with `action: keep` (it never removes a worktree entered
      by path), then `git -C <checkout> worktree remove <path>`.
-3. Write `state.md` (`phase: 1`, `claim`, `worktree`, `branch`,
+3. Name the session after the ticket (`<KEY>: <ticket summary, shortened>`) where the
+   harness can rename it, so the ticket is findable among sessions.
+4. Write `state.md` (`phase: 1`, `claim`, `worktree`, `branch`,
    `size_override`).
 
 ## Re-score after Phase 2

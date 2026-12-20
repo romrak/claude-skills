@@ -63,7 +63,11 @@ ask the user once how to run it locally and suggest the config entry. None:
 3. **Baseline and branch**: run the chosen sets on the default branch
    (`baseline`: usually an image built from the merge-base) and on the branch,
    same data, same repeats. Run the repo's setup, code generation included,
-   in the baseline worktree before building its images.
+   in the baseline worktree before building its images. Before each run
+   (baseline, branch, each pass and arm), send one real request and wait
+   until the service answers it; a run whose calls all error is void, not a
+   result: fix and rerun it; still erroring: treat it as a suite that cannot
+   run locally (below).
 4. **Judge**: first read a sample of the actual outputs (at least one per
    case and pass) against the ground truth. A judge that passes a
    known-wrong answer is not evidence: score those cases by hand or with a
