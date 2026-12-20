@@ -1,0 +1,19 @@
+mods/jira-to-pr-progress/.claude-plugin/plugin.json
+  s_202d85e77391f5::t_726bba336284d9 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf8cf4a0d68b36c07923b1b16f204209cc37f0fc",
+  "prompts": {},
+  "sessions": {
+    "s_202d85e77391f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dda8d090-677d-444a-b457-ec31c7499b8f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
