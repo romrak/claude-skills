@@ -1,12 +1,14 @@
+skills/jira-to-pr/references/llm-evals.md
+  s_202d85e77391f5::t_4a5e4d0afc35fd 66-70
 skills/jira-to-pr/phases/1-sizing.md
   s_202d85e77391f5::t_bd7b7756e7fe25 57-59
-skills/jira-to-pr/references/llm-evals.md
-  s_202d85e77391f5::t_4a5e4d0afc35fd 66-68
+skills/jira-to-pr/references/resume.md
+  s_202d85e77391f5::t_1df689a225f205 10-12
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.8",
-  "base_commit_sha": "ab006141d47072542327456d92bc094b2d29ebf6",
+  "base_commit_sha": "bc18eaae268fed23f7184544e11b4523d576cdf5",
   "prompts": {},
   "sessions": {
     "s_202d85e77391f5": {
