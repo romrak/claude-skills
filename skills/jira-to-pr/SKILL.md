@@ -39,7 +39,16 @@ phase file.
 3. Read `<config: knowledge>` (facts across repos: what lives where) now, and
    `<config: repos.<owner>/<name>.knowledge>` once the repo is known (Phase 0
    step 2, or `state.md` on resume): facts earlier runs paid for.
-4. `$NOTES/state.md` exists for this ticket: follow `references/resume.md`
+4. Give the session access to the notes folder, so the app's file pane can
+   open the spec, plan, demo and PR body kept under `$NOTES`: expand `~` in
+   `<config: notes_dir>`, create the folder if missing, and when it is not
+   under the session's folders (the working directory and any added
+   directories, as the environment lists them) add it where the harness can
+   (Claude Code desktop: `request_directory` with the absolute path). The
+   whole folder, not `$NOTES`, so every ticket is covered. Refused or
+   unavailable: go on, and name each notes file by its absolute path
+   whenever you point the user to it.
+5. `$NOTES/state.md` exists for this ticket: follow `references/resume.md`
    instead of starting at Phase 0.
 
 ## Workflow
