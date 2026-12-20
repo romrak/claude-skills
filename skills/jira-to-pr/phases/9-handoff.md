@@ -27,10 +27,17 @@ Goal: the user knows what shipped, what was skipped, and what is left.
 ## Review comments
 
 The user asks you to address comments (in this session, or on resume):
-1. Read every source: inline comments (`gh api repos/<o>/<r>/pulls/<n>/comments`),
-   review bodies (`…/pulls/<n>/reviews`) and conversation comments
-   (`…/issues/<n>/comments`). Bots post in all three; only new ones since your
-   last reply count.
+1. Read every source with `gh api --paginate`: inline comments
+   (`repos/<o>/<r>/pulls/<n>/comments`), review bodies (`…/pulls/<n>/reviews`)
+   and conversation comments (`…/issues/<n>/comments`). Bots post in all
+   three. Read each body in full, never truncated. Open is every item with no
+   reply from you after it: an unresolved inline thread whose last comment is
+   not yours (GraphQL `pullRequest.reviewThreads { isResolved
+   comments(last: 1) { author { login } } }`, compared with
+   `gh api user -q .login`; the REST list has no threads), or a review body or
+   conversation comment you have not quoted in a later reply. List the open
+   items again right before every push gate and before any status claim
+   about the PR (ready, waiting for review, done).
 2. Triage each against the code as in Phase 6. Fix as `--fixup` commits with
    prove-red for new tests, run `5-verify.md` step 1, and step 3 when the fix
    touches an eval area. A comment that changes a spec decision: update the
@@ -40,7 +47,10 @@ The user asks you to address comments (in this session, or on resume):
    the post-merge suites for the old value.
 4. One gate: the push command (autosquash per `8-pr.md` step 1, then
    "Pushing again later") and each reply's exact text. Replies answer in the thread where
-   the comment was posted. The fix changed what the demo shows: re-record or
+   the comment was posted. A reviewer's question in a review body (a bot's:
+   only one you act on) gets a conversation reply that quotes it; the PR
+   description may record the decision too, but never instead of the reply.
+   The fix changed what the demo shows: re-record or
    re-publish it (`7-demo.md` step 8, "No video").
 5. After the push, read the PR's checks once they finish (see "Failing CI").
    Suites recorded "not run locally" (evals included): their CI result is

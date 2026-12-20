@@ -44,7 +44,8 @@ categories. Fix blocking and cheap valid ones as
 eval result on changed code is stale evidence), next round. Reviewers
 disagree: the code decides.
 
-A finding that rests on a claim about data or another system (what an API
+Reviewer claims fall under the hard rule "What you state, you checked". A
+finding that rests on a claim about data or another system (what an API
 returns, what a stored object contains): check the claim in the code that
 produces that data and on real data (the local stack; the shared-state rule
 applies) before you count it blocking, fix it or recommend a fix. None
