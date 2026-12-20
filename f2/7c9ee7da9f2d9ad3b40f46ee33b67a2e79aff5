@@ -1,12 +1,21 @@
 skills/jira-to-pr/phases/6-review.md
-  s_c8dbf40933f46f::t_2a8c6e3e3ef1db 46-49
+  s_c8dbf40933f46f::t_2a8c6e3e3ef1db 47-52
+  s_c3dbd446928459::t_c792a2bc554701 53
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.8",
-  "base_commit_sha": "59be8d2e0630d60573e87f52cd25f2e80afcf747",
+  "base_commit_sha": "f27c9ee7da9f2d9ad3b40f46ee33b67a2e79aff5",
   "prompts": {},
   "sessions": {
+    "s_c3dbd446928459": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd2083e1-d662-43ff-aa6c-dc76a96a7f98",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    },
     "s_c8dbf40933f46f": {
       "agent_id": {
         "tool": "claude",
