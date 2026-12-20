@@ -44,6 +44,13 @@ categories. Fix blocking and cheap valid ones as
 eval result on changed code is stale evidence), next round. Reviewers
 disagree: the code decides.
 
+A finding that rests on a claim about data or another system (what an API
+returns, what a stored object contains): check the claim in the code that
+produces that data and on real data (the local stack; the shared-state rule
+applies) before you count it blocking, fix it or recommend a fix. None
+reachable: say the claim is unverified in the reply or hand-off. A fixture
+the reviewer built shows only how the code treats that fixture.
+
 Not fixing a finding:
 - Inside this diff: a Decision in the PR body, with its reason.
 - Reaching beyond this diff (restructure a module, split an old file): the
