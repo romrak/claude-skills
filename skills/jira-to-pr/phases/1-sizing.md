@@ -40,8 +40,20 @@ Outcome, told to the user in one line with the signals that fired:
    report a no-op instead of assuming success.
 2. `git -C <checkout> fetch origin && git -C <checkout> worktree add -b
    <config: branch> <config: worktree_dir> origin/<default>`. All later
-   phases run there. Run the repo's setup (`<config: repos.<owner>/<name>.setup>`,
-   else its documented dev setup) once in the worktree.
+   phases run there; keep `-C <worktree>` or `cd <worktree>` on every
+   command either way (the shell's directory can reset). Run the repo's
+   setup (`<config: repos.<owner>/<name>.setup>`, else its documented dev
+   setup) once in the worktree. Then enter it:
+   - **Enter the worktree**, so the app shows this ticket's branch and
+     changed files: when the harness can switch the session and `<checkout>`
+     is the session's launch repository (Claude Code: `EnterWorktree` with
+     `path:` the worktree's absolute path, as `git worktree list` prints
+     it). Already in it: nothing to do. In another worktree: leave that one
+     first. Refused or unavailable: stay where you are. Never enter a
+     baseline or temporary worktree (Phase 5, evals, reviewers).
+   - **Leave the worktree** before removing it, if the session is in it:
+     `ExitWorktree` with `action: keep` (it never removes a worktree entered
+     by path), then `git -C <checkout> worktree remove <path>`.
 3. Write `state.md` (`phase: 1`, `claim`, `worktree`, `branch`,
    `size_override`).
 
@@ -51,5 +63,6 @@ Score the spec once more; scoring only, no second "Start work" if it already
 ran. Signals listed in `size_override` were already accepted and do not
 count again; only new ones do. Underspecified that now fits: run "Start
 work". Too big: stop with the split proposal, never loop. If "Start work"
-already ran, offer (gated) to remove the worktree and branch and to restore
+already ran, offer (gated) to remove the worktree (leave it first, step 2)
+and branch and to restore
 `claimed_from`.

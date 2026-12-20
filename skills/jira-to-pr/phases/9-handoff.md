@@ -72,8 +72,7 @@ the failed jobs and say why. A real failure is fixed like a review comment.
   patch. Automated canary analysis belongs to CI and deploy tooling.
 - Offer to delete what the run made for the local stack (images and data
   volumes named with `<key>`, listed in `restore`) and the `snapshots` of
-  shared data, and to remove the worktree
-  and branch (`git worktree remove <path>`,
-  `git branch -D <branch>`: `-D` because a squash-merged branch never counts
-  as merged); keep `$NOTES` as the record of decisions.
+  shared data, and to remove the worktree (Phase 1 step 2, "Leave the
+  worktree") and branch (`git -C <checkout> branch -D <branch>`: `-D`
+  because a squash-merged branch never counts as merged); keep `$NOTES` as the record of decisions.
 - `state.md`: `phase: done`.

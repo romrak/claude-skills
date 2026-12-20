@@ -33,8 +33,8 @@ Call `superpowers:writing-plans` with these overrides:
   deletions excluded). Over `<config: diff_warn_lines>`, unless the size
   signal is already listed in `size_override`: propose a split along task
   boundaries before any code is written, and let the user choose. Split
-  chosen: offer (gated) to remove the worktree and branch and to restore
-  `claimed_from`, as in the re-score, then go to the Phase 1 split.
+  chosen: offer (gated) to remove the worktree (leave it first, Phase 1
+  step 2) and branch and to restore `claimed_from`, as in the re-score, then go to the Phase 1 split.
 
 ## Gate
 
