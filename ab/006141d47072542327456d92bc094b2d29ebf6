@@ -1,0 +1,21 @@
+skills/jira-to-pr/phases/1-sizing.md
+  s_202d85e77391f5::t_bd7b7756e7fe25 57-59
+skills/jira-to-pr/references/llm-evals.md
+  s_202d85e77391f5::t_4a5e4d0afc35fd 66-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab006141d47072542327456d92bc094b2d29ebf6",
+  "prompts": {},
+  "sessions": {
+    "s_202d85e77391f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dda8d090-677d-444a-b457-ec31c7499b8f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
