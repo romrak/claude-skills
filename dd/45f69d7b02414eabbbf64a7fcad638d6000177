@@ -1,0 +1,35 @@
+skills/jira-to-pr/phases/3-plan.md
+  s_c3dbd446928459::t_fc03f9947fc127 36-37
+skills/jira-to-pr/phases/1-sizing.md
+  s_c3dbd446928459::t_c22bbc0dd2c930 46-56,66-67
+  s_be0c3f3b58cd39::t_e3363bfd9c43e5 43-45
+skills/jira-to-pr/phases/9-handoff.md
+  s_be0c3f3b58cd39::t_8bbc3c3121ec5e 76
+  s_c3dbd446928459::t_69f4b3bdc463da 75,77
+skills/jira-to-pr/references/resume.md
+  s_be0c3f3b58cd39::t_48feda7f3a70ec 10-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd45f69d7b02414eabbbf64a7fcad638d6000177",
+  "prompts": {},
+  "sessions": {
+    "s_be0c3f3b58cd39": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c82220f4-69eb-4ba9-9d37-57828f397a76",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    },
+    "s_c3dbd446928459": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd2083e1-d662-43ff-aa6c-dc76a96a7f98",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
