@@ -1,12 +1,13 @@
 skills/jira-to-pr/phases/5-verify.md
-  s_a4fd52e24c9a19::t_e3fbb1e9ea8587 8-11
+  s_a4fd52e24c9a19::t_e3fbb1e9ea8587 8-12
 skills/jira-to-pr/phases/7-demo.md
-  s_a4fd52e24c9a19::t_ab2ce229095892 31-33
+  s_a4fd52e24c9a19::t_ab2ce229095892 31-32
+  s_a4fd52e24c9a19::t_56d1132b13d43c 33-34
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.8",
-  "base_commit_sha": "a00a7a7500804b77139aed47bf9a507427ae805a",
+  "base_commit_sha": "06bf6af1a264dc3a8efa215bacd0a38a8944cedf",
   "prompts": {},
   "sessions": {
     "s_a4fd52e24c9a19": {
