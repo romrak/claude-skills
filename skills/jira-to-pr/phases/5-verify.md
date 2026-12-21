@@ -5,8 +5,11 @@ branch.
 
 1. Run the **exact** CI chain of each touched component:
    `<config: repos.<owner>/<name>.ci>` (a string, or a map of component to
-   command). Not configured: read the CI workflow or Makefile and run the
-   full chain it runs, not a subset.
+   command). Configured or not, compare it with what the CI workflow runs
+   for that component (expand wrapper targets through the Makefile or
+   script). Run every target the workflow runs, including ones the config
+   lacks, and append each gap to `$NOTES/retro.md` now, for the config in
+   Phase 10. Not configured: run that full chain, not a subset.
 2. **Tests CI does not run before merge**: post-merge, nightly or
    deploy-time suites (end-to-end, integration, contract). They catch what
    the pre-merge chain cannot, and a failure there lands on the default

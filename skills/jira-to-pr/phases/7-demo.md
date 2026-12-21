@@ -28,6 +28,10 @@ re-publish under the same name, in the push gate.
    line and go on; the user overrides it if they want.
 2. **Stack**: the local app runs the branch's code (hard rule "Shared local
    state", `SKILL.md`).
+   A demo of baseline vs branch builds its baseline as
+   `../references/llm-evals.md` "Running" step 3 does: the repo's setup and
+   code generation in the baseline worktree first, and one real request
+   answered before recording each side.
 3. **Data**: demo objects get ids of your own (ticket key prefix). Bug: the
    data reproduces the triggering state from the spec ("Bug"). Never
    delete-then-create an id that may already exist: it exists and is not
