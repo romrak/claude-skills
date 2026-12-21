@@ -1,0 +1,19 @@
+skills/jira-to-pr/SKILL.md
+  s_123965c1f9fbcc::t_de7aeb2d52c79b 93-99,148-157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a469d3d58b162da6b9b387eb23f55370c20ee55a",
+  "prompts": {},
+  "sessions": {
+    "s_123965c1f9fbcc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "964544d2-cda1-4ff6-8795-b7fd572d65bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
