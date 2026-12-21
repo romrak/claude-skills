@@ -28,7 +28,8 @@ re-publish under the same name, in the push gate.
    line and go on; the user overrides it if they want.
 2. **Stack**: the local app runs the branch's code (hard rule "Shared local
    state", `SKILL.md`).
-3. **Data**: demo objects get ids of your own (ticket key prefix). Never
+3. **Data**: demo objects get ids of your own (ticket key prefix). Bug: the
+   data reproduces the triggering state from the spec ("Bug"). Never
    delete-then-create an id that may already exist: it exists and is not
    yours, pick another id.
 4. **Nothing in the UI shows the change** (a new API field, a backend-only

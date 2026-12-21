@@ -34,7 +34,8 @@ branch.
 3. **LLM evals**, for every `EVAL-n` in the spec: follow
    `../references/llm-evals.md`, "Running". The spec has none: re-check the
    real diff against `<config: repos.<owner>/<name>.evals>` paths now (the
-   plan can miss a file); a match adds the `EVAL-n` and runs it.
+   plan can miss a file); a match adds the `EVAL-n` and runs it. Bug: at
+   least one eval item runs on the triggering state from the spec.
 4. `<config: repos.<owner>/<name>.mutation>` set: run it with
    `<changed files>` filled in. A surviving mutant in new code is a missing
    assertion; add it or record why not.

@@ -10,6 +10,12 @@ Your own checks first, each round. Any failure is blocking:
   again: a suite whose `when` the diff now matches, with no `EVAL-n` for its
   affected sets, is blocking until they have run (`5-verify.md` step 3).
   Review fixes can widen the diff into new eval areas.
+- Every assumption the change makes about data another component produces
+  (order, shape, format) is pinned by a named test, in this repo or the
+  producer's. An assumption with no such test is blocking.
+- A claim that the change degrades instead of failing (spec, PR body, code)
+  has a test through the public entry point (endpoint, consumer), not only
+  the inner service.
 - Every direct dependency the diff adds is in the plan's Dependencies list.
 - No commit mixes refactor and behavior (`git show` per task commit).
 - Docs criteria are met in the diff.

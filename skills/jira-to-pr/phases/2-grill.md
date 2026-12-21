@@ -64,7 +64,11 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
   (`DEMO (no video)`, `7-demo.md` "No video"); a change no UI shows gets the
   page with payload excerpts in place of screenshots.
   "No demo: <reason>" only when nothing behaves differently.
-- Bug: the agreed root cause and repro steps.
+- Bug: the agreed root cause, the repro steps, and the state that triggers it.
+  Reproduce that state locally on the base before the fix (a run on the stack
+  or a failing test; Phase 4's RED test starts from it). Not reproducible
+  locally: the fallback in `4-implement.md` (stop and ask) applies now. The
+  evals and the demo run on that state, not only on fixtures that skip it.
 - **At most 3 rounds.** Questions still open after round 3 go into the spec
   under "Open questions" with your recommended answers, and the spec gate
   waits until the user answers them or says "take the recommendations".
@@ -82,7 +86,8 @@ Call the Skill tool for `grilling` and `domain-modeling`. Overrides:
 Write `$NOTES/spec.md`: acceptance criteria as checkable statements
 (including `OBS-n`, `EVAL-n`, `DEMO` and docs), decisions with their why
 (defaults marked as such), rollout (how it ships, health signal, rollback),
-open questions, glossary changes, out-of-scope list. Run the re-score
+open questions, glossary changes, out-of-scope list, and for a bug the
+triggering state with its repro evidence (command or test, base SHA). Run the re-score
 (`1-sizing.md`). One gate, answered per item: (1) the spec, (2) the decisions
 as a Jira comment, with its exact text (not when `jira: pasted`). A bare "go"
 approves the spec only.
