@@ -1,0 +1,21 @@
+skills/jira-to-pr/phases/5-verify.md
+  s_a4fd52e24c9a19::t_e3fbb1e9ea8587 8-11
+skills/jira-to-pr/phases/7-demo.md
+  s_a4fd52e24c9a19::t_ab2ce229095892 31-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a00a7a7500804b77139aed47bf9a507427ae805a",
+  "prompts": {},
+  "sessions": {
+    "s_a4fd52e24c9a19": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "796682f2-5262-4a62-a7e1-7469e99d9595",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Roman Rakus <devel@romanrakus.cz>"
+    }
+  }
+}
