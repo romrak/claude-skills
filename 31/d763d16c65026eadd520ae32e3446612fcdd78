@@ -1,10 +1,10 @@
 skills/jira-to-pr/SKILL.md
-  s_123965c1f9fbcc::t_de7aeb2d52c79b 93-99,148-157
+  s_123965c1f9fbcc::t_de7aeb2d52c79b 93-99,148-158
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.8",
-  "base_commit_sha": "a469d3d58b162da6b9b387eb23f55370c20ee55a",
+  "base_commit_sha": "31d763d16c65026eadd520ae32e3446612fcdd78",
   "prompts": {},
   "sessions": {
     "s_123965c1f9fbcc": {
